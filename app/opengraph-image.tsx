@@ -13,7 +13,7 @@ export default async function Image() {
 		(
 			<div
 				style={{
-					background: '#FAFAF8',
+					background: '#F8F9FB',
 					width: '100%',
 					height: '100%',
 					display: 'flex',
@@ -22,10 +22,10 @@ export default async function Image() {
 					padding: '56px 64px',
 					fontFamily: 'system-ui, -apple-system, sans-serif',
 					position: 'relative',
-					border: '1px solid #E7E5E4',
+					border: '1px solid #E2E8F0',
 				}}
 			>
-				{/* Subtle top teal editorial accent bar */}
+				{/* Subtle top cobalt accent bar */}
 				<div
 					style={{
 						position: 'absolute',
@@ -33,7 +33,7 @@ export default async function Image() {
 						left: 0,
 						right: 0,
 						height: '5px',
-						background: '#0F766E',
+						background: '#1D4ED8',
 					}}
 				/>
 
@@ -53,11 +53,11 @@ export default async function Image() {
 								width: '44px',
 								height: '44px',
 								borderRadius: '11px',
-								background: '#111110',
+								background: '#0B1220',
 								display: 'flex',
 								alignItems: 'center',
 								justifyContent: 'center',
-								color: '#FAFAF8',
+								color: '#F8F9FB',
 								fontSize: '20px',
 								fontWeight: 700,
 								letterSpacing: '-0.04em',
@@ -66,11 +66,11 @@ export default async function Image() {
 							JH
 						</div>
 						<div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '18px' }}>
-							<span style={{ color: '#111110', fontFamily: 'monospace', fontWeight: 600 }}>
+							<span style={{ color: '#0B1220', fontFamily: 'monospace', fontWeight: 600 }}>
 								jeffhogg.com
 							</span>
-							<span style={{ color: '#D6D3D1' }}>/</span>
-							<span style={{ color: '#0F766E', fontFamily: 'monospace', fontSize: '15px' }}>
+							<span style={{ color: '#CBD5E1' }}>/</span>
+							<span style={{ color: '#1D4ED8', fontFamily: 'monospace', fontSize: '15px' }}>
 								PORTFOLIO
 							</span>
 						</div>
@@ -82,7 +82,7 @@ export default async function Image() {
 							style={{
 								fontSize: '72px',
 								fontWeight: 700,
-								color: '#111110',
+								color: '#0B1220',
 								margin: 0,
 								letterSpacing: '-0.035em',
 								lineHeight: 1.0,
@@ -94,7 +94,7 @@ export default async function Image() {
 							style={{
 								fontSize: '34px',
 								fontWeight: 500,
-								color: '#0F766E',
+								color: '#1D4ED8',
 								letterSpacing: '-0.02em',
 								lineHeight: 1.15,
 							}}
@@ -104,7 +104,7 @@ export default async function Image() {
 						<p
 							style={{
 								fontSize: '20px',
-								color: '#57534E',
+								color: '#475569',
 								margin: '6px 0 0 0',
 								lineHeight: 1.45,
 							}}
@@ -122,8 +122,8 @@ export default async function Image() {
 									padding: '6px 14px',
 									borderRadius: '8px',
 									background: '#FFFFFF',
-									border: '1px solid #E7E5E4',
-									color: '#44403C',
+									border: '1px solid #E2E8F0',
+									color: '#334155',
 									fontSize: '15px',
 									fontFamily: 'monospace',
 								}}
@@ -134,7 +134,7 @@ export default async function Image() {
 					</div>
 				</div>
 
-				{/* Right Column: Clean Editorial Cards */}
+				{/* Right Column: Clean Technical Cards */}
 				<div
 					style={{
 						display: 'flex',
@@ -149,8 +149,8 @@ export default async function Image() {
 							display: 'flex',
 							flexDirection: 'column',
 							background: '#FFFFFF',
-							border: '1px solid #E7E5E4',
-							borderRadius: '16px',
+							border: '1px solid #E2E8F0',
+							borderRadius: '14px',
 							padding: '22px 24px',
 							gap: '8px',
 						}}
@@ -160,7 +160,7 @@ export default async function Image() {
 								style={{
 									fontSize: '12px',
 									fontFamily: 'monospace',
-									color: '#0F766E',
+									color: '#1D4ED8',
 									letterSpacing: '0.1em',
 								}}
 							>
@@ -175,10 +175,10 @@ export default async function Image() {
 								}}
 							/>
 						</div>
-						<span style={{ fontSize: '22px', fontWeight: 700, color: '#111110' }}>
+						<span style={{ fontSize: '22px', fontWeight: 700, color: '#0B1220' }}>
 							Software Engineer @ TWFG Insurance
 						</span>
-						<span style={{ fontSize: '14px', color: '#78716C', fontFamily: 'monospace' }}>
+						<span style={{ fontSize: '14px', color: '#526075', fontFamily: 'monospace' }}>
 							Previously: LGI Homes • Cisco
 						</span>
 					</div>
@@ -188,9 +188,9 @@ export default async function Image() {
 						style={{
 							display: 'flex',
 							flexDirection: 'column',
-							background: '#F3F2EE',
-							border: '1px solid #E7E5E4',
-							borderRadius: '16px',
+							background: '#EEF1F5',
+							border: '1px solid #E2E8F0',
+							borderRadius: '14px',
 							padding: '22px 24px',
 							gap: '14px',
 						}}
@@ -199,7 +199,7 @@ export default async function Image() {
 							style={{
 								fontSize: '12px',
 								fontFamily: 'monospace',
-								color: '#57534E',
+								color: '#475569',
 								letterSpacing: '0.1em',
 							}}
 						>
@@ -217,16 +217,16 @@ export default async function Image() {
 									display: 'flex',
 									flexDirection: 'column',
 									background: '#FFFFFF',
-									border: '1px solid #E7E5E4',
+									border: '1px solid #E2E8F0',
 									borderRadius: '10px',
 									padding: '12px 16px',
 									gap: '3px',
 								}}
 							>
-								<span style={{ fontSize: '16px', fontWeight: 600, color: '#111110' }}>
+								<span style={{ fontSize: '16px', fontWeight: 600, color: '#0B1220' }}>
 									{item.title}
 								</span>
-								<span style={{ fontSize: '13px', fontFamily: 'monospace', color: '#0F766E' }}>
+								<span style={{ fontSize: '13px', fontFamily: 'monospace', color: '#1D4ED8' }}>
 									{item.meta}
 								</span>
 							</div>

@@ -13,7 +13,7 @@ export default async function Image() {
 		(
 			<div
 				style={{
-					background: '#FAFAF8',
+					background: '#F8F9FB',
 					width: '100%',
 					height: '100%',
 					display: 'flex',
@@ -31,7 +31,7 @@ export default async function Image() {
 						left: 0,
 						right: 0,
 						height: '5px',
-						background: '#0F766E',
+						background: '#1D4ED8',
 					}}
 				/>
 
@@ -43,11 +43,11 @@ export default async function Image() {
 								width: '42px',
 								height: '42px',
 								borderRadius: '10px',
-								background: '#111110',
+								background: '#0B1220',
 								display: 'flex',
 								alignItems: 'center',
 								justifyContent: 'center',
-								color: '#FAFAF8',
+								color: '#F8F9FB',
 								fontSize: '18px',
 								fontWeight: 700,
 							}}
@@ -55,9 +55,9 @@ export default async function Image() {
 							JH
 						</div>
 						<div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '19px', fontFamily: 'monospace' }}>
-							<span style={{ color: '#111110', fontWeight: 600 }}>jeffhogg.com</span>
-							<span style={{ color: '#A8A29E' }}>/</span>
-							<span style={{ color: '#0F766E' }}>about</span>
+							<span style={{ color: '#0B1220', fontWeight: 600 }}>jeffhogg.com</span>
+							<span style={{ color: '#CBD5E1' }}>/</span>
+							<span style={{ color: '#1D4ED8' }}>about</span>
 						</div>
 					</div>
 
@@ -67,10 +67,10 @@ export default async function Image() {
 							alignItems: 'center',
 							gap: '10px',
 							padding: '8px 18px',
-							borderRadius: '9999px',
+							borderRadius: '10px',
 							background: '#FFFFFF',
-							border: '1px solid #E7E5E4',
-							color: '#44403C',
+							border: '1px solid #E2E8F0',
+							color: '#334155',
 							fontSize: '16px',
 							fontFamily: 'monospace',
 						}}
@@ -89,21 +89,11 @@ export default async function Image() {
 
 				{/* Center Content */}
 				<div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-					<span
-						style={{
-							fontSize: '14px',
-							fontFamily: 'monospace',
-							color: '#0F766E',
-							letterSpacing: '0.14em',
-						}}
-					>
-						01 / PROFILE &amp; CAREER TIMELINE
-					</span>
 					<h1
 						style={{
 							fontSize: '68px',
 							fontWeight: 700,
-							color: '#111110',
+							color: '#0B1220',
 							margin: 0,
 							letterSpacing: '-0.035em',
 							lineHeight: 1.05,
@@ -114,7 +104,7 @@ export default async function Image() {
 					<p
 						style={{
 							fontSize: '26px',
-							color: '#57534E',
+							color: '#475569',
 							margin: '4px 0 0 0',
 							lineHeight: 1.4,
 							maxWidth: '940px',
@@ -124,7 +114,7 @@ export default async function Image() {
 					</p>
 				</div>
 
-				{/* Bottom Highlight Pills */}
+				{/* Bottom Highlight Chips */}
 				<div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
 					{[
 						'TWFG Insurance (Software Engineer)',
@@ -137,10 +127,10 @@ export default async function Image() {
 							key={item}
 							style={{
 								padding: '8px 16px',
-								borderRadius: '10px',
+								borderRadius: '8px',
 								background: '#FFFFFF',
-								border: '1px solid #E7E5E4',
-								color: '#44403C',
+								border: '1px solid #E2E8F0',
+								color: '#334155',
 								fontSize: '16px',
 								fontFamily: 'monospace',
 							}}

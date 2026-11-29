@@ -25,7 +25,7 @@ export default function ScrollToTop() {
 						: 'smooth',
 				})
 			}
-			className='fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 p-2.5 rounded-full bg-white/95 backdrop-blur-md border border-stone-200/90 text-stone-600 hover:text-stone-950 hover:border-stone-400 hover:bg-white transition-colors duration-200 shadow-md shadow-stone-950/5 cursor-pointer animate-fade-up active:scale-95'
+			className='fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 p-2.5 rounded-lg bg-surface/95 backdrop-blur-md border border-line text-ink-secondary hover:text-ink hover:border-line-strong transition-colors duration-200 shadow-sm cursor-pointer animate-fade-up active:scale-95'
 			aria-label='Scroll to top'
 		>
 			<ArrowUpIcon className='w-4 h-4' />

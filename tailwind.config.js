@@ -12,33 +12,30 @@ module.exports = {
 				mono: ['var(--font-mono)', ...defaultTheme.fontFamily.mono],
 			},
 			colors: {
-				slate: {
-					850: '#151e2e',
-					900: '#0f172a',
-					950: '#020617',
+				canvas: 'var(--bg-canvas)',
+				surface: 'var(--bg-surface)',
+				muted: 'var(--bg-muted)',
+				elevated: 'var(--bg-elevated)',
+				ink: {
+					DEFAULT: 'var(--text-primary)',
+					secondary: 'var(--text-secondary)',
+					muted: 'var(--text-muted)',
 				},
-				indigo: {
-					500: '#6366f1',
-					600: '#4f46e5',
-					700: '#4338ca',
+				line: {
+					DEFAULT: 'var(--border-subtle)',
+					strong: 'var(--border-strong)',
 				},
-				gblue: {
-					50: '#e8f0fe',
-					100: '#d2e3fc',
-					200: '#aecbfa',
-					500: '#4285f4',
-					600: '#1a73e8',
-					700: '#1557b0',
+				accent: {
+					DEFAULT: 'var(--accent)',
+					hover: 'var(--accent-hover)',
+					soft: 'var(--accent-soft)',
+					border: 'var(--accent-border)',
 				},
+				status: 'var(--status)',
 			},
 			animation: {
-				'fade-in': 'fadeIn 0.5s ease-in-out',
-				'fade-in-up': 'fadeInUp 0.8s ease-out',
-				'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-				float: 'float 6s ease-in-out infinite',
-				blob: 'blob 7s infinite',
-				'spin-slow': 'spin 20s linear infinite',
-				shimmer: 'shimmer 2s linear infinite',
+				'fade-in': 'fadeIn 0.4s ease-out',
+				'fade-in-up': 'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
 			},
 			keyframes: {
 				fadeIn: {
@@ -46,22 +43,8 @@ module.exports = {
 					'100%': { opacity: '1' },
 				},
 				fadeInUp: {
-					'0%': { opacity: '0', transform: 'translateY(20px)' },
+					'0%': { opacity: '0', transform: 'translateY(12px)' },
 					'100%': { opacity: '1', transform: 'translateY(0)' },
-				},
-				float: {
-					'0%, 100%': { transform: 'translateY(0)' },
-					'50%': { transform: 'translateY(-10px)' },
-				},
-				blob: {
-					'0%': { transform: 'translate(0px, 0px) scale(1)' },
-					'33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-					'66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-					'100%': { transform: 'translate(0px, 0px) scale(1)' },
-				},
-				shimmer: {
-					'0%': { transform: 'translateX(-100%)' },
-					'100%': { transform: 'translateX(100%)' },
 				},
 			},
 			backgroundImage: {

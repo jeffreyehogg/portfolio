@@ -31,7 +31,11 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const viewport: Viewport = {
-	themeColor: '#FAFAF8',
+	colorScheme: 'light dark',
+	themeColor: [
+		{ media: '(prefers-color-scheme: light)', color: '#F8F9FB' },
+		{ media: '(prefers-color-scheme: dark)', color: '#0B0F17' },
+	],
 	width: 'device-width',
 	initialScale: 1,
 }
@@ -90,10 +94,10 @@ export default function RootLayout({
 			lang='en'
 			className={`${plusJakarta.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
 		>
-			<body className='bg-[#FAFAF8] font-sans antialiased text-[#111110]'>
+			<body className='bg-canvas font-sans antialiased text-ink'>
 				<a
 					href='#main-content'
-					className='sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-stone-950 focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none'
+					className='sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-surface focus:text-ink focus:border focus:border-line-strong focus:rounded-lg focus:shadow-lg focus:outline-none'
 				>
 					Skip to main content
 				</a>

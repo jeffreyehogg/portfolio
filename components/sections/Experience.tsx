@@ -5,14 +5,8 @@ export default function Experience() {
 	return (
 		<div id='experience' className='scroll-mt-28 sm:scroll-mt-32'>
 			<div className='mb-8'>
-				<div className='font-mono text-[11px] uppercase tracking-[0.16em] text-gblue-600 mb-2'>
-					02 / Career timeline
-				</div>
-				<h2 className='text-2xl sm:text-3xl font-semibold text-stone-950 tracking-tight'>
-					Experience &amp;{' '}
-					<span className='font-serif italic font-normal text-gblue-600'>
-						leadership
-					</span>
+				<h2 className='text-2xl sm:text-3xl font-semibold text-ink tracking-tight'>
+					Experience &amp; leadership
 				</h2>
 			</div>
 
@@ -20,38 +14,38 @@ export default function Experience() {
 				{experienceData.map((job) => (
 					<div
 						key={job.company + job.period}
-						className='group relative pl-7 sm:pl-9 border-l border-stone-300/90 hover:border-gblue-600/60 transition-colors duration-200'
+						className='group relative pl-7 sm:pl-9 border-l border-line hover:border-accent/60 transition-colors duration-200'
 					>
 						{/* Timeline Dot */}
 						<div
-							className={`absolute top-1.5 -left-[5.5px] w-2.5 h-2.5 rounded-full ring-4 ring-[#FAFAF8] transition-colors duration-200 ${
+							className={`absolute top-1.5 -left-[5.5px] w-2.5 h-2.5 rounded-full ring-4 ring-canvas transition-colors duration-200 ${
 								job.current
-									? 'bg-emerald-600'
-									: 'bg-stone-400 group-hover:bg-gblue-600'
+									? 'bg-status'
+									: 'bg-line-strong group-hover:bg-accent'
 							}`}
 						/>
 
 						{/* Header Row */}
 						<div className='flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3 gap-2'>
 							<div className='min-w-0'>
-								<h3 className='text-lg sm:text-xl font-semibold text-stone-950 tracking-tight'>
+								<h3 className='text-lg sm:text-xl font-semibold text-ink tracking-tight'>
 									{job.role}
 								</h3>
-								<div className='text-gblue-600 font-medium text-sm sm:text-base flex flex-wrap items-center gap-x-2 gap-y-1 mt-1'>
+								<div className='text-accent font-medium text-sm sm:text-base flex flex-wrap items-center gap-x-2 gap-y-1 mt-1'>
 									<span>{job.company}</span>
-									<span className='text-stone-300 text-xs' aria-hidden='true'>•</span>
-									<span className='text-xs font-normal text-stone-500 inline-flex items-center gap-1 whitespace-nowrap'>
-										<MapPinIcon className='w-3.5 h-3.5 text-stone-400 shrink-0' />
+									<span className='text-line-strong text-xs' aria-hidden='true'>•</span>
+									<span className='text-xs font-normal text-ink-muted inline-flex items-center gap-1 whitespace-nowrap'>
+										<MapPinIcon className='w-3.5 h-3.5 text-ink-muted shrink-0' />
 										{job.location}
 									</span>
 								</div>
 							</div>
 
-							<span className='text-[11px] font-mono text-stone-600 bg-white border border-stone-200/90 px-3 py-1 rounded-full w-fit shrink-0 flex items-center gap-2 whitespace-nowrap shadow-[0_1px_2px_rgba(17,17,16,0.03)]'>
+							<span className='text-[11px] font-mono text-ink-secondary bg-surface border border-line px-2.5 py-1 rounded-md w-fit shrink-0 flex items-center gap-2 whitespace-nowrap'>
 								{job.current && (
 									<span className='relative flex h-2 w-2'>
-										<span className='motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75' />
-										<span className='relative inline-flex rounded-full h-2 w-2 bg-emerald-600' />
+										<span className='motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-status opacity-75' />
+										<span className='relative inline-flex rounded-full h-2 w-2 bg-status' />
 									</span>
 								)}
 								{job.period}
@@ -59,23 +53,23 @@ export default function Experience() {
 						</div>
 
 						{/* Role Summary */}
-						<p className='text-stone-700 text-sm sm:text-base leading-relaxed mb-4'>
+						<p className='text-ink-secondary text-sm sm:text-base leading-relaxed mb-4'>
 							{job.summary}
 						</p>
 
 						{/* Bulleted Accomplishments */}
-						<ul className='space-y-2 mb-4 text-xs sm:text-sm text-stone-600'>
+						<ul className='space-y-2 mb-4 text-xs sm:text-sm text-ink-secondary'>
 							{job.highlights.map((highlight, hIdx) => {
 								const [category, ...rest] = highlight.split(': ')
 								const detail = rest.join(': ')
 
 								return (
 									<li key={hIdx} className='flex items-start gap-2.5 leading-relaxed'>
-										<span className='text-gblue-600 text-xs mt-1'>—</span>
+										<span className='text-accent text-xs mt-1'>—</span>
 										<span>
 											{detail ? (
 												<>
-													<strong className='text-stone-900 font-medium'>
+													<strong className='text-ink font-medium'>
 														{category}:
 													</strong>{' '}
 													{detail}
@@ -89,12 +83,12 @@ export default function Experience() {
 							})}
 						</ul>
 
-						{/* Tech stack badges */}
+						{/* Tech stack chips */}
 						<div className='flex flex-wrap gap-1.5 pt-2'>
 							{job.technologies.map((tech) => (
 								<span
 									key={tech}
-									className='text-xs text-stone-600 bg-white border border-stone-200/90 px-3 py-0.5 rounded-full'
+									className='font-mono text-[11px] text-ink-secondary bg-surface border border-line px-2.5 py-0.5 rounded-md'
 								>
 									{tech}
 								</span>

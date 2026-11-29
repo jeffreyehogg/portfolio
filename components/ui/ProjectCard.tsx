@@ -31,9 +31,9 @@ export default function ProjectCard({
 	if (isSpotlight) {
 		return (
 			<>
-				<article className='group relative grid grid-cols-1 lg:grid-cols-12 rounded-2xl bg-white border border-stone-200/90 overflow-hidden shadow-[0_1px_2px_rgba(17,17,16,0.04)] hover:border-stone-300 hover:shadow-[0_12px_32px_-16px_rgba(17,17,16,0.14)] transition-[border-color,box-shadow] duration-200'>
+				<article className='group relative grid grid-cols-1 lg:grid-cols-12 rounded-xl bg-surface border border-line overflow-hidden hover:border-line-strong transition-colors duration-200'>
 					{/* Left: Large Visual Preview */}
-					<div className='relative lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[340px] w-full overflow-hidden bg-[#ECEAE4] border-b lg:border-b-0 lg:border-r border-stone-200/80'>
+					<div className='relative lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[340px] w-full overflow-hidden bg-muted border-b lg:border-b-0 lg:border-r border-line'>
 						<Link
 							href={project.href}
 							target='_blank'
@@ -53,7 +53,7 @@ export default function ProjectCard({
 						</Link>
 						{(project.badge || project.category) && (
 							<div className='absolute top-3.5 left-3.5 z-10 pointer-events-none'>
-								<span className='inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-white/95 text-stone-800 border border-stone-200/90 shadow-sm backdrop-blur-sm'>
+								<span className='inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-surface/95 text-ink border border-line shadow-sm backdrop-blur-sm'>
 									{project.badge ?? (project.category === 'tools' ? 'System & Tool' : 'Web App')}
 								</span>
 							</div>
@@ -65,10 +65,10 @@ export default function ProjectCard({
 						<div>
 							<div className='flex items-start justify-between gap-3 mb-2.5'>
 								<div>
-									<div className='font-mono text-[11px] uppercase tracking-[0.14em] text-gblue-600 mb-1.5'>
+									<div className='font-mono text-[11px] text-accent mb-1.5'>
 										Featured Spotlight
 									</div>
-									<h3 className='text-2xl sm:text-3xl font-semibold text-stone-950 group-hover:text-gblue-600 transition-colors tracking-[-0.02em] leading-tight'>
+									<h3 className='text-2xl sm:text-3xl font-semibold text-ink group-hover:text-accent transition-colors tracking-[-0.02em] leading-tight'>
 										<Link href={project.href} target='_blank' rel='noopener noreferrer'>
 											{project.title}
 										</Link>
@@ -77,13 +77,13 @@ export default function ProjectCard({
 							</div>
 
 							{project.metrics && (
-								<div className='text-[11px] font-mono text-stone-600 mb-4 flex items-center gap-2'>
-									<span className='h-1.5 w-1.5 rounded-full bg-gblue-600 shrink-0' />
+								<div className='text-[11px] font-mono text-ink-secondary mb-4 flex items-center gap-2'>
+									<span className='h-1.5 w-1.5 rounded-full bg-accent shrink-0' />
 									<span>{project.metrics}</span>
 								</div>
 							)}
 
-							<p className='text-sm sm:text-base text-stone-600 leading-relaxed mb-5 text-pretty'>
+							<p className='text-sm sm:text-base text-ink-secondary leading-relaxed mb-5 text-pretty'>
 								{project.description}
 							</p>
 
@@ -91,7 +91,7 @@ export default function ProjectCard({
 								{displayTags.map((tag) => (
 									<span
 										key={tag}
-										className='text-xs text-stone-600 bg-[#FAFAF8] border border-stone-200/80 px-3 py-0.5 rounded-full'
+										className='font-mono text-[11px] text-ink-secondary bg-canvas border border-line px-2.5 py-0.5 rounded-md'
 									>
 										{tag}
 									</span>
@@ -99,12 +99,12 @@ export default function ProjectCard({
 							</div>
 						</div>
 
-						<div className='flex flex-wrap items-center gap-2.5 pt-5 border-t border-stone-200/80'>
+						<div className='flex flex-wrap items-center gap-2.5 pt-5 border-t border-line'>
 							<a
 								href={project.href}
 								target='_blank'
 								rel='noopener noreferrer'
-								className='inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-white bg-stone-950 hover:bg-gblue-600 transition-colors active:scale-[0.98]'
+								className='inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-xs sm:text-sm font-medium text-[var(--primary-btn-text)] bg-[var(--primary-btn-bg)] hover:bg-accent hover:text-white transition-colors active:scale-[0.98]'
 							>
 								{project.appStoreUrl ? 'View on App Store' : 'Visit live project'}
 								<ArrowTopRightOnSquareIcon className='w-3.5 h-3.5' />
@@ -113,10 +113,10 @@ export default function ProjectCard({
 								<button
 									type='button'
 									onClick={() => setIsModalOpen(true)}
-									className='inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-stone-700 hover:text-stone-950 bg-[#FAFAF8] hover:bg-stone-100 border border-stone-200/90 transition-colors cursor-pointer active:scale-[0.98]'
+									className='inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary hover:text-ink bg-canvas hover:bg-muted border border-line transition-colors cursor-pointer active:scale-[0.98]'
 									aria-label={`Inspect system architecture for ${project.title}`}
 								>
-									<CpuChipIcon className='w-4 h-4 text-gblue-600' />
+									<CpuChipIcon className='w-4 h-4 text-accent' />
 									<span>Architecture &amp; highlights</span>
 								</button>
 							)}
@@ -125,7 +125,7 @@ export default function ProjectCard({
 									href={project.githubUrl}
 									target='_blank'
 									rel='noopener noreferrer'
-									className='inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-stone-600 hover:text-stone-950 hover:bg-stone-100 transition-colors'
+									className='inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-ink-secondary hover:text-ink hover:bg-muted transition-colors'
 									aria-label={`Source code for ${project.title}`}
 								>
 									<svg className='w-4 h-4' fill='currentColor' viewBox='0 0 24 24'>
@@ -157,12 +157,12 @@ export default function ProjectCard({
 		<>
 			<article
 				className={cn(
-					'group relative flex flex-col rounded-2xl bg-white border border-stone-200/90 overflow-hidden shadow-[0_1px_2px_rgba(17,17,16,0.04)]',
-					'hover:border-stone-300 hover:shadow-[0_10px_28px_-14px_rgba(17,17,16,0.12)] motion-safe:hover:-translate-y-0.5 transition-[transform,border-color,box-shadow] duration-200'
+					'group relative flex flex-col rounded-lg bg-surface border border-line overflow-hidden',
+					'hover:border-line-strong transition-colors duration-200'
 				)}
 			>
 				{/* Project Image Header */}
-				<div className='relative aspect-[16/10] w-full overflow-hidden bg-[#ECEAE4] border-b border-stone-200/80'>
+				<div className='relative aspect-[16/10] w-full overflow-hidden bg-muted border-b border-line'>
 					<Link
 						href={project.href}
 						target='_blank'
@@ -181,17 +181,17 @@ export default function ProjectCard({
 						/>
 
 						{/* Subtle Hover Overlay */}
-						<div className='absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-20 bg-stone-950/35'>
-							<span className='px-3.5 py-1.5 rounded-full text-xs font-medium text-stone-950 bg-white/95 border border-stone-200 flex items-center gap-1.5 shadow-md'>
+						<div className='absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-20 bg-black/40'>
+							<span className='px-3.5 py-1.5 rounded-lg text-xs font-medium text-ink bg-surface/95 border border-line flex items-center gap-1.5 shadow-md'>
 								{project.appStoreUrl ? 'View on App Store' : 'Visit live project'}
-								<ArrowTopRightOnSquareIcon className='w-3.5 h-3.5 text-gblue-600' />
+								<ArrowTopRightOnSquareIcon className='w-3.5 h-3.5 text-accent' />
 							</span>
 						</div>
 					</Link>
 
 					{(project.badge || project.category) && (
 						<div className='absolute top-3 left-3 z-10 pointer-events-none'>
-							<span className='inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-white/95 text-stone-800 border border-stone-200/90 shadow-sm backdrop-blur-sm'>
+							<span className='inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium bg-surface/95 text-ink border border-line shadow-sm backdrop-blur-sm'>
 								{project.badge ?? (project.category === 'tools' ? 'System & Tool' : 'Web App')}
 							</span>
 						</div>
@@ -203,7 +203,7 @@ export default function ProjectCard({
 					<div>
 						{/* Title & Compact External Links */}
 						<div className='flex items-start justify-between gap-2.5 mb-2'>
-							<h3 className='text-lg font-semibold text-stone-950 group-hover:text-gblue-600 transition-colors tracking-tight leading-snug'>
+							<h3 className='text-lg font-semibold text-ink group-hover:text-accent transition-colors tracking-tight leading-snug'>
 								<Link href={project.href} target='_blank' rel='noopener noreferrer'>
 									{project.title}
 								</Link>
@@ -214,7 +214,7 @@ export default function ProjectCard({
 										href={project.githubUrl}
 										target='_blank'
 										rel='noopener noreferrer'
-										className='text-stone-400 hover:text-stone-950 transition-colors p-1.5 rounded-full hover:bg-stone-100'
+										className='text-ink-muted hover:text-ink transition-colors p-1.5 rounded-md hover:bg-muted'
 										aria-label={`Source code for ${project.title}`}
 										title='View source code'
 									>
@@ -231,7 +231,7 @@ export default function ProjectCard({
 									href={project.href}
 									target='_blank'
 									rel='noopener noreferrer'
-									className='text-stone-400 hover:text-gblue-600 transition-colors p-1.5 rounded-full hover:bg-stone-100'
+									className='text-ink-muted hover:text-accent transition-colors p-1.5 rounded-md hover:bg-muted'
 									aria-label={`Visit ${project.title}`}
 									title='Open live project'
 								>
@@ -241,24 +241,24 @@ export default function ProjectCard({
 						</div>
 
 						{project.metrics && (
-							<div className='text-[11px] font-mono text-gblue-600 mb-2.5 flex items-center gap-1.5'>
-								<span className='h-1.5 w-1.5 rounded-full bg-gblue-600 shrink-0' />
+							<div className='text-[11px] font-mono text-accent mb-2.5 flex items-center gap-1.5'>
+								<span className='h-1.5 w-1.5 rounded-full bg-accent shrink-0' />
 								<span className='truncate'>{project.metrics}</span>
 							</div>
 						)}
 
-						<p className='text-sm text-stone-600 leading-relaxed mb-5 text-pretty'>
+						<p className='text-sm text-ink-secondary leading-relaxed mb-5 text-pretty'>
 							{project.description}
 						</p>
 					</div>
 
-					{/* Tech Stack Pills & Architecture Action */}
-					<div className='space-y-3.5 pt-3.5 border-t border-stone-200/80'>
+					{/* Tech Stack Chips & Architecture Action */}
+					<div className='space-y-3.5 pt-3.5 border-t border-line'>
 						<div className='flex flex-wrap items-center gap-1.5'>
 							{displayTags.map((tag) => (
 								<span
 									key={tag}
-									className='text-xs text-stone-600 bg-[#FAFAF8] border border-stone-200/80 px-2.5 py-0.5 rounded-full'
+									className='font-mono text-[11px] text-ink-secondary bg-canvas border border-line px-2 py-0.5 rounded-md'
 								>
 									{tag}
 								</span>
@@ -267,7 +267,7 @@ export default function ProjectCard({
 								<button
 									type='button'
 									onClick={() => setIsModalOpen(true)}
-									className='text-[11px] font-mono text-stone-500 hover:text-gblue-600 bg-[#FAFAF8] border border-stone-200/80 px-2.5 py-0.5 rounded-full transition-colors cursor-pointer'
+									className='text-[11px] font-mono text-ink-muted hover:text-accent bg-canvas border border-line px-2 py-0.5 rounded-md transition-colors cursor-pointer'
 								>
 									+{remainingCount}
 								</button>
@@ -278,10 +278,10 @@ export default function ProjectCard({
 							<button
 								type='button'
 								onClick={() => setIsModalOpen(true)}
-								className='w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-stone-700 hover:text-stone-950 bg-[#FAFAF8] hover:bg-stone-100 border border-stone-200/90 transition-colors cursor-pointer active:scale-[0.98]'
+								className='w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium text-ink-secondary hover:text-ink bg-canvas hover:bg-muted border border-line transition-colors cursor-pointer active:scale-[0.98]'
 								aria-label={`Inspect system architecture for ${project.title}`}
 							>
-								<CpuChipIcon className='w-3.5 h-3.5 text-gblue-600' />
+								<CpuChipIcon className='w-3.5 h-3.5 text-accent' />
 								<span>Architecture &amp; highlights</span>
 							</button>
 						)}

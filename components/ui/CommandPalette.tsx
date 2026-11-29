@@ -211,7 +211,7 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 					leaveFrom='opacity-100'
 					leaveTo='opacity-0'
 				>
-					<div className='fixed inset-0 bg-stone-950/45 backdrop-blur-sm transition-opacity' />
+					<div className='fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity' />
 				</TransitionChild>
 
 				<div className='fixed inset-0 z-10 overflow-y-auto p-4 sm:p-6 md:p-20 flex justify-center items-start pt-20 sm:pt-24'>
@@ -224,15 +224,15 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 						leaveFrom='opacity-100 scale-100'
 						leaveTo='opacity-0 scale-95'
 					>
-						<DialogPanel className='w-full max-w-xl transform divide-y divide-stone-200 overflow-hidden rounded-2xl bg-white border border-stone-200/90 shadow-2xl shadow-stone-950/15 transition-all'>
+						<DialogPanel className='w-full max-w-xl transform divide-y divide-line overflow-hidden rounded-xl bg-surface border border-line-strong shadow-2xl transition-all'>
 							<Combobox onChange={handleSelect}>
 								<div className='relative'>
 									<MagnifyingGlassIcon
-										className='pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-stone-400'
+										className='pointer-events-none absolute left-4 top-3.5 h-5 w-5 text-ink-muted'
 										aria-hidden='true'
 									/>
 									<ComboboxInput
-										className='h-12 w-full border-0 bg-transparent pl-11 pr-14 text-stone-950 placeholder:text-stone-400 focus:ring-0 sm:text-sm focus:outline-none'
+										className='h-12 w-full border-0 bg-transparent pl-11 pr-14 text-ink placeholder:text-ink-muted focus:ring-0 sm:text-sm focus:outline-none'
 										placeholder='Search projects, tech (MCP, WASM, Docker), or actions...'
 										onChange={(event) => setQuery(event.target.value)}
 										autoFocus
@@ -241,7 +241,7 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 										type='button'
 										onClick={() => setIsOpen(false)}
 										aria-label='Close command palette'
-										className='absolute right-3.5 top-3 hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[10px] font-mono text-stone-500 hover:text-stone-950 bg-stone-100 hover:bg-stone-200/80 rounded border border-stone-200 transition-colors cursor-pointer'
+										className='absolute right-3.5 top-3 hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[10px] font-mono text-ink-secondary hover:text-ink bg-muted hover:border-line-strong rounded border border-line transition-colors cursor-pointer'
 									>
 										ESC
 									</button>
@@ -254,7 +254,7 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 									>
 										{groupedItems.map((group) => (
 											<div key={group.category} className='space-y-0.5'>
-												<div className='px-3 pt-1.5 pb-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-stone-400'>
+												<div className='px-3 pt-1.5 pb-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-muted'>
 													{group.category}
 												</div>
 												{group.items.map((item) => (
@@ -262,10 +262,10 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 														key={item.id}
 														value={item}
 														className={({ focus }) =>
-															`group flex cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm transition-colors ${
+															`group flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
 																focus
-																	? 'bg-stone-950 text-white'
-																	: 'text-stone-800 hover:text-stone-950'
+																	? 'bg-[var(--primary-btn-bg)] text-[var(--primary-btn-text)]'
+																	: 'text-ink hover:bg-muted'
 															}`
 														}
 													>
@@ -274,7 +274,7 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 																<div className='flex items-center gap-3 min-w-0'>
 																	<item.icon
 																		className={`h-4 w-4 flex-shrink-0 ${
-																			focus ? 'text-white' : 'text-teal-700'
+																			focus ? 'text-[var(--primary-btn-text)]' : 'text-accent'
 																		}`}
 																		aria-hidden='true'
 																	/>
@@ -285,7 +285,7 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 																		{item.subtitle && (
 																			<span
 																				className={`text-xs font-normal truncate leading-snug ${
-																					focus ? 'text-stone-300' : 'text-stone-500'
+																					focus ? 'opacity-75' : 'text-ink-secondary'
 																				}`}
 																			>
 																				{item.subtitle}
@@ -297,8 +297,8 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 																	<kbd
 																		className={`px-1.5 py-0.5 text-[10px] font-mono rounded shrink-0 ${
 																			focus
-																				? 'bg-stone-800 text-stone-200 border border-stone-700'
-																				: 'bg-stone-100 text-stone-500 border border-stone-200'
+																				? 'bg-surface/20 text-[var(--primary-btn-text)] border border-current/20'
+																				: 'bg-muted text-ink-secondary border border-line'
 																		}`}
 																	>
 																		{item.shortcut}
@@ -312,23 +312,23 @@ export default function CommandPalette({ isOpen, setIsOpen }: CommandPaletteProp
 										))}
 									</ComboboxOptions>
 								) : (
-									<div className='py-12 px-6 text-center text-sm text-stone-600'>
+									<div className='py-12 px-6 text-center text-sm text-ink-secondary'>
 										<p>No results found for &ldquo;{query}&rdquo;.</p>
-										<p className='mt-1 text-xs text-stone-400'>
+										<p className='mt-1 text-xs text-ink-muted'>
 											Try searching for &ldquo;AutoDBA&rdquo;, &ldquo;WASM&rdquo;, &ldquo;Docker&rdquo;, or &ldquo;resume&rdquo;.
 										</p>
 									</div>
 								)}
 
-								<div className='flex items-center justify-between px-4 py-2.5 text-xs text-stone-500 bg-[#FAFAF8] border-t border-stone-200/80 font-mono'>
+								<div className='flex items-center justify-between px-4 py-2.5 text-xs text-ink-muted bg-canvas border-t border-line font-mono'>
 									<div className='flex items-center gap-1.5'>
 										<span>Navigate</span>
-										<span className='px-1.5 py-0.5 rounded bg-white border border-stone-200 text-stone-600'>↑</span>
-										<span className='px-1.5 py-0.5 rounded bg-white border border-stone-200 text-stone-600'>↓</span>
+										<span className='px-1.5 py-0.5 rounded bg-surface border border-line text-ink-secondary'>↑</span>
+										<span className='px-1.5 py-0.5 rounded bg-surface border border-line text-ink-secondary'>↓</span>
 									</div>
 									<div className='flex items-center gap-1.5'>
 										<span>Open</span>
-										<span className='px-1.5 py-0.5 rounded bg-white border border-stone-200 text-stone-600'>↵</span>
+										<span className='px-1.5 py-0.5 rounded bg-surface border border-line text-ink-secondary'>↵</span>
 									</div>
 								</div>
 							</Combobox>

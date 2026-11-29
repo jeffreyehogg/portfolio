@@ -8,27 +8,21 @@ export default function FeaturedProjects() {
 	const [spotlight, ...secondary] = featured
 
 	return (
-		<section className='cv-auto relative py-20 sm:py-24 bg-[#F3F2EE] border-b border-stone-200/80'>
+		<section className='cv-auto relative py-20 sm:py-24 bg-muted border-b border-line'>
 			<div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
 				<div className='flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-4'>
 					<div>
-						<div className='font-mono text-[11px] uppercase tracking-[0.16em] text-gblue-600 mb-2.5'>
-							01 / Selected work
-						</div>
-						<h2 className='text-3xl sm:text-4xl font-semibold text-stone-950 tracking-[-0.025em]'>
-							Featured{' '}
-							<span className='font-serif italic font-normal text-gblue-600'>
-								projects
-							</span>
+						<h2 className='text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.025em]'>
+							Featured projects
 						</h2>
-						<p className='mt-2.5 text-base sm:text-lg text-stone-600 max-w-2xl text-pretty'>
-							Production web platforms, native iOS applications, and developer tools built for scale.
+						<p className='mt-2.5 text-base sm:text-lg text-ink-secondary max-w-2xl text-pretty'>
+							Production web platforms, native iOS apps, and developer tools built for scale.
 						</p>
 					</div>
 
 					<Link
 						href='/portfolio'
-						className='inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-stone-200/90 text-sm font-medium text-stone-800 hover:text-gblue-600 hover:border-gblue-200 transition-colors group active:scale-[0.98] shrink-0 shadow-[0_1px_2px_rgba(17,17,16,0.03)]'
+						className='inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-surface border border-line text-sm font-medium text-ink hover:text-accent hover:border-accent-border transition-colors group active:scale-[0.98] shrink-0'
 					>
 						View all projects
 						<ArrowRightIcon className='w-4 h-4 group-hover:translate-x-1 transition-transform' />

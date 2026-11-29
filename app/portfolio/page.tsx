@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function Portfolio() {
 	return (
-		<Suspense fallback={<div className='min-h-screen bg-slate-950' />}>
+		<Suspense fallback={<div className='min-h-screen bg-canvas' />}>
 			<ProjectList />
 		</Suspense>
 	)

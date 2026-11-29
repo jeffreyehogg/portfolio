@@ -56,31 +56,28 @@ export default function Footer() {
 	const isContactPage = pathname === '/contact'
 
 	return (
-		<footer className='bg-[#F3F2EE] border-t border-stone-200/90 relative z-10'>
+		<footer className='bg-muted border-t border-line relative z-10'>
 			<div className='max-w-7xl mx-auto py-14 sm:py-16 px-4 sm:px-6 lg:px-8'>
-				{/* Editorial Pre-Footer CTA Card (hidden on /contact) */}
+				{/* Pre-Footer CTA Card (hidden on /contact) */}
 				{!isContactPage && (
-					<div className='mb-14 rounded-2xl bg-white border border-stone-200/90 p-7 sm:p-10 shadow-[0_1px_2px_rgba(17,17,16,0.04)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6'>
+					<div className='mb-14 rounded-xl bg-surface border border-line p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6'>
 						<div className='max-w-2xl'>
-							<div className='flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-gblue-600 mb-3'>
-								<span className='h-1.5 w-1.5 rounded-full bg-emerald-600 motion-safe:animate-pulse shrink-0' />
+							<div className='flex items-center gap-2 font-mono text-xs text-ink-secondary mb-3'>
+								<span className='h-2 w-2 rounded-full bg-status motion-safe:animate-pulse shrink-0' />
 								<span>Open to engineering discussions</span>
 							</div>
-							<h2 className='text-2xl sm:text-3xl font-semibold text-stone-950 tracking-[-0.025em] text-balance'>
-								Let&apos;s build something{' '}
-								<span className='font-serif italic font-normal text-gblue-600'>
-									together.
-								</span>
+							<h2 className='text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.025em] text-balance'>
+								Start a conversation
 							</h2>
-							<p className='mt-2.5 text-sm sm:text-base text-stone-600 leading-relaxed text-pretty'>
-								Have a web app, native iOS project, or API integration in mind? Send a message directly through my contact form.
+							<p className='mt-2.5 text-sm sm:text-base text-ink-secondary leading-relaxed text-pretty'>
+								Have a web app, native iOS project, or API integration in mind? Send a message directly.
 							</p>
 						</div>
 
 						<div className='flex flex-wrap items-center gap-3 shrink-0'>
 							<Link
 								href='/contact'
-								className='inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-sm font-medium text-white bg-stone-950 hover:bg-gblue-600 transition-colors duration-200 active:scale-[0.98]'
+								className='inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-lg text-sm font-medium text-[var(--primary-btn-text)] bg-[var(--primary-btn-bg)] hover:bg-accent hover:text-white transition-colors duration-200 active:scale-[0.98]'
 							>
 								<EnvelopeIcon className='w-4 h-4' />
 								Send a message
@@ -89,9 +86,9 @@ export default function Footer() {
 								href='/Jeff_Hogg_Resume.pdf'
 								target='_blank'
 								rel='noopener noreferrer'
-								className='inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-sm font-medium text-stone-700 bg-[#FAFAF8] hover:bg-stone-100 hover:border-stone-300 hover:text-stone-950 border border-stone-200/90 transition-colors duration-200 active:scale-[0.98]'
+								className='inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-lg text-sm font-medium text-ink-secondary bg-canvas hover:bg-muted hover:border-line-strong hover:text-ink border border-line transition-colors duration-200 active:scale-[0.98]'
 							>
-								<ArrowDownTrayIcon className='w-4 h-4 text-stone-500' />
+								<ArrowDownTrayIcon className='w-4 h-4 text-ink-muted' />
 								Resume PDF
 							</a>
 						</div>
@@ -108,14 +105,14 @@ export default function Footer() {
 							<Link
 								key={item.name}
 								href={item.href}
-								className='text-sm text-stone-600 hover:text-stone-950 transition-colors duration-200 font-medium'
+								className='text-sm text-ink-secondary hover:text-ink transition-colors duration-200 font-medium'
 							>
 								{item.name}
 							</Link>
 						))}
 					</nav>
 
-					<div className='flex items-center gap-2.5'>
+					<div className='flex items-center gap-2'>
 						{navigation.social.map((item) => (
 							<a
 								key={item.name}
@@ -123,7 +120,7 @@ export default function Footer() {
 								aria-label={item.name}
 								target='_blank'
 								rel='noreferrer'
-								className='p-2.5 rounded-full bg-white border border-stone-200/90 text-stone-600 hover:text-stone-950 hover:border-stone-400 transition-colors duration-200'
+								className='p-2.5 rounded-lg bg-surface border border-line text-ink-secondary hover:text-ink hover:border-line-strong transition-colors duration-200'
 							>
 								<item.icon className='h-4 w-4' aria-hidden='true' />
 							</a>
@@ -132,9 +129,9 @@ export default function Footer() {
 				</div>
 
 				{/* Copyright */}
-				<div className='mt-8 border-t border-stone-200/90 pt-6 pb-10 sm:pb-0 sm:pr-14 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500'>
+				<div className='mt-8 border-t border-line pt-6 pb-10 sm:pb-0 sm:pr-14 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted'>
 					<p>&copy; {new Date().getFullYear()} Jeff Hogg. All rights reserved.</p>
-					<p className='font-mono text-[11px] text-stone-500'>
+					<p className='font-mono text-[11px] text-ink-muted'>
 						Built with Next.js, TypeScript &amp; Tailwind CSS.
 					</p>
 				</div>

@@ -67,11 +67,11 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 			ref={dialogRef}
 			aria-labelledby={titleId}
 			{...({ closedby: 'any' } as any)}
-			className='m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl bg-white text-stone-950 border border-stone-200/90 shadow-2xl shadow-stone-950/20 p-0 overflow-hidden focus:outline-none'
+			className='m-auto w-[calc(100%-2rem)] max-w-2xl rounded-xl bg-surface text-ink border border-line-strong shadow-2xl p-0 overflow-hidden focus:outline-none'
 		>
 			<div className='flex flex-col max-h-[calc(100dvh-2rem)]'>
 				{/* Top Preview Header */}
-				<div className='relative aspect-[16/8] w-full shrink-0 bg-[#ECEAE4] border-b border-stone-200/80 overflow-hidden'>
+				<div className='relative aspect-[16/8] w-full shrink-0 bg-muted border-b border-line overflow-hidden'>
 					<Image
 						src={project.imageUrl}
 						alt={project.title}
@@ -79,18 +79,18 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 						className='object-cover'
 						sizes='(max-width: 768px) 100vw, 672px'
 					/>
-					<div className='absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent' />
+					<div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent' />
 
 					<div className='absolute top-3.5 inset-x-4 flex items-center justify-between z-10'>
-						<span className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-white/95 text-stone-800 border border-stone-200/90 shadow-sm backdrop-blur-sm'>
-							<CpuChipIcon className='w-3.5 h-3.5 text-teal-800' />
+						<span className='inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-surface/95 text-ink border border-line shadow-sm backdrop-blur-sm'>
+							<CpuChipIcon className='w-3.5 h-3.5 text-accent' />
 							{project.badge ?? (project.category === 'tools' ? 'System & Developer Tool' : 'Web Application')}
 						</span>
 
 						<button
 							type='button'
 							onClick={() => dialogRef.current?.close()}
-							className='p-1.5 rounded-full bg-white/90 text-stone-700 hover:text-stone-950 hover:bg-white border border-stone-200 shadow-sm transition-colors cursor-pointer active:scale-[0.96]'
+							className='p-1.5 rounded-lg bg-surface/90 text-ink-secondary hover:text-ink hover:bg-surface border border-line shadow-sm transition-colors cursor-pointer active:scale-[0.96]'
 							aria-label='Close modal'
 						>
 							<XMarkIcon className='w-4 h-4' />
@@ -107,28 +107,28 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 				{/* Modal Body */}
 				<div className='p-5 sm:p-6 space-y-5 flex-1 min-h-0 overflow-y-auto'>
 					{project.metrics && (
-						<div className='flex items-center gap-2 px-3.5 py-2 rounded-xl bg-teal-50/90 border border-teal-200/80 text-xs font-mono font-medium text-teal-900'>
-							<SparklesIcon className='w-4 h-4 text-teal-700 shrink-0' />
+						<div className='flex items-center gap-2 px-3.5 py-2 rounded-lg bg-accent-soft border border-accent-border text-xs font-mono font-medium text-accent'>
+							<SparklesIcon className='w-4 h-4 text-accent shrink-0' />
 							<span>{project.metrics}</span>
 						</div>
 					)}
 
-					<p className='text-sm sm:text-base text-stone-600 leading-relaxed text-pretty'>
+					<p className='text-sm sm:text-base text-ink-secondary leading-relaxed text-pretty'>
 						{project.description}
 					</p>
 
 					{project.highlights && project.highlights.length > 0 && (
 						<div className='pt-1'>
-							<h3 className='font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-3'>
+							<h3 className='font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-3'>
 								System Architecture &amp; Highlights
 							</h3>
 							<ul className='space-y-2.5'>
 								{project.highlights.map((item, idx) => (
 									<li
 										key={idx}
-										className='flex items-start gap-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed text-pretty'
+										className='flex items-start gap-2.5 text-xs sm:text-sm text-ink-secondary leading-relaxed text-pretty'
 									>
-										<CheckCircleIcon className='w-4 h-4 text-gblue-600 shrink-0 mt-0.5' />
+										<CheckCircleIcon className='w-4 h-4 text-accent shrink-0 mt-0.5' />
 										<span>{item}</span>
 									</li>
 								))}
@@ -136,15 +136,15 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 						</div>
 					)}
 
-					<div className='pt-3 border-t border-stone-200/80'>
-						<h3 className='font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-2.5'>
+					<div className='pt-3 border-t border-line'>
+						<h3 className='font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted mb-2.5'>
 							Technology Stack
 						</h3>
 						<div className='flex flex-wrap gap-1.5'>
 							{project.tags.map((tag) => (
 								<span
 									key={tag}
-									className='text-xs text-stone-700 bg-[#FAFAF8] border border-stone-200/90 px-3 py-1 rounded-full'
+									className='font-mono text-xs text-ink-secondary bg-canvas border border-line px-2.5 py-1 rounded-md'
 								>
 									{tag}
 								</span>
@@ -154,10 +154,10 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 				</div>
 
 				{/* Modal Footer Actions */}
-				<div className='shrink-0 px-5 sm:px-6 py-4 bg-[#FAFAF8] border-t border-stone-200/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
-					<span className='hidden sm:inline text-xs text-stone-500'>
+				<div className='shrink-0 px-5 sm:px-6 py-4 bg-canvas border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3'>
+					<span className='hidden sm:inline text-xs text-ink-muted'>
 						Press{' '}
-						<kbd className='px-1.5 py-0.5 font-mono text-[10px] rounded bg-white border border-stone-200 text-stone-600'>
+						<kbd className='px-1.5 py-0.5 font-mono text-[10px] rounded bg-surface border border-line text-ink-secondary'>
 							ESC
 						</kbd>{' '}
 						or click outside to close
@@ -169,7 +169,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 								href={project.githubUrl}
 								target='_blank'
 								rel='noopener noreferrer'
-								className='flex-1 sm:flex-initial whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-stone-700 bg-white hover:bg-stone-100 hover:text-stone-950 border border-stone-200/90 transition-colors active:scale-[0.98]'
+								className='flex-1 sm:flex-initial whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium text-ink-secondary bg-surface hover:bg-muted hover:text-ink border border-line transition-colors active:scale-[0.98]'
 							>
 								<svg className='w-3.5 h-3.5 shrink-0' fill='currentColor' viewBox='0 0 24 24'>
 									<path
@@ -185,7 +185,7 @@ export default function ProjectModal({ project, isOpen, onClose }: ProjectModalP
 							href={project.href}
 							target='_blank'
 							rel='noopener noreferrer'
-							className='flex-1 sm:flex-initial whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full text-xs font-medium text-white bg-stone-950 hover:bg-gblue-600 transition-colors active:scale-[0.98]'
+							className='flex-1 sm:flex-initial whitespace-nowrap inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-lg text-xs font-medium text-[var(--primary-btn-text)] bg-[var(--primary-btn-bg)] hover:bg-accent hover:text-white transition-colors active:scale-[0.98]'
 						>
 							{project.appStoreUrl ? 'View on App Store' : 'Visit live project'}
 							<ArrowTopRightOnSquareIcon className='w-3.5 h-3.5 shrink-0' />

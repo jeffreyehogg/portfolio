@@ -16,7 +16,7 @@ import { env } from '../../lib/env'
 const initialState: FormState = { status: 'idle', message: '' }
 
 const inputClasses =
-	'block w-full rounded-xl border-0 px-3.5 py-2.5 text-stone-950 shadow-sm ring-1 ring-inset ring-stone-300/90 placeholder:text-stone-400 focus:ring-2 focus:ring-inset focus:ring-gblue-600 sm:text-sm bg-[#FAFAF8] focus:bg-white transition-colors'
+	'block w-full rounded-lg border-0 px-3.5 py-2.5 text-ink ring-1 ring-inset ring-line placeholder:text-ink-muted focus:ring-2 focus:ring-inset focus:ring-accent sm:text-sm bg-canvas focus:bg-surface transition-colors'
 
 function SubmitButton() {
 	const { pending } = useFormStatus()
@@ -24,12 +24,12 @@ function SubmitButton() {
 		<button
 			type='submit'
 			disabled={pending}
-			className='w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-7 border border-transparent rounded-full shadow-sm text-sm font-medium text-white bg-stone-950 hover:bg-gblue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gblue-600 disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] transition-all duration-200 cursor-pointer'
+			className='w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-7 border border-transparent rounded-lg text-sm font-medium text-[var(--primary-btn-text)] bg-[var(--primary-btn-bg)] hover:bg-accent hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] transition-all duration-200 cursor-pointer'
 		>
 			{pending ? (
 				<span className='flex items-center'>
 					<svg
-						className='animate-spin -ml-1 mr-2.5 h-4 w-4 text-white'
+						className='animate-spin -ml-1 mr-2.5 h-4 w-4'
 						xmlns='http://www.w3.org/2000/svg'
 						fill='none'
 						viewBox='0 0 24 24'
@@ -102,7 +102,7 @@ function ContactFormInner() {
 			initial={{ opacity: 0, y: 12 }}
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.35 }}
-			className='bg-white rounded-2xl shadow-[0_1px_2px_rgba(17,17,16,0.04)] border border-stone-200/90 p-6 sm:p-9'
+			className='bg-surface rounded-xl border border-line p-6 sm:p-9'
 		>
 			<form
 				ref={formRef}
@@ -113,7 +113,7 @@ function ContactFormInner() {
 				<div>
 					<label
 						htmlFor='firstName'
-						className='block text-xs font-medium text-stone-700'
+						className='block text-xs font-medium text-ink-secondary'
 					>
 						First name
 					</label>
@@ -138,7 +138,7 @@ function ContactFormInner() {
 				<div>
 					<label
 						htmlFor='lastName'
-						className='block text-xs font-medium text-stone-700'
+						className='block text-xs font-medium text-ink-secondary'
 					>
 						Last name
 					</label>
@@ -164,7 +164,7 @@ function ContactFormInner() {
 				<div className='sm:col-span-2'>
 					<label
 						htmlFor='email'
-						className='block text-xs font-medium text-stone-700'
+						className='block text-xs font-medium text-ink-secondary'
 					>
 						Email
 					</label>
@@ -191,11 +191,11 @@ function ContactFormInner() {
 					<div className='flex justify-between'>
 						<label
 							htmlFor='phone'
-							className='block text-xs font-medium text-stone-700'
+							className='block text-xs font-medium text-ink-secondary'
 						>
 							Phone
 						</label>
-						<span className='text-xs text-stone-400'>Optional</span>
+						<span className='text-xs text-ink-muted'>Optional</span>
 					</div>
 					<div className='mt-1.5'>
 						<input
@@ -211,7 +211,7 @@ function ContactFormInner() {
 				<div className='sm:col-span-2'>
 					<label
 						htmlFor='subject'
-						className='block text-xs font-medium text-stone-700'
+						className='block text-xs font-medium text-ink-secondary'
 					>
 						Subject
 					</label>
@@ -239,11 +239,11 @@ function ContactFormInner() {
 					<div className='flex justify-between'>
 						<label
 							htmlFor='message'
-							className='block text-xs font-medium text-stone-700'
+							className='block text-xs font-medium text-ink-secondary'
 						>
 							Message
 						</label>
-						<span className='text-xs font-mono text-stone-500'>
+						<span className='text-xs font-mono text-ink-muted'>
 							{messageLength} / 500
 						</span>
 					</div>
@@ -303,14 +303,14 @@ function ContactFormInner() {
 					</AnimatePresence>
 				</div>
 
-				<div className='col-span-1 sm:col-span-2 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-stone-200/80'>
-					<p className='text-[11px] text-stone-500 leading-relaxed max-w-sm'>
+				<div className='col-span-1 sm:col-span-2 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-line'>
+					<p className='text-[11px] text-ink-muted leading-relaxed max-w-sm'>
 						Protected by reCAPTCHA. Google&apos;s{' '}
 						<a
 							href='https://policies.google.com/privacy'
 							target='_blank'
 							rel='noopener noreferrer'
-							className='text-stone-700 hover:text-teal-800 underline underline-offset-2 transition-colors'
+							className='text-ink-secondary hover:text-accent underline underline-offset-2 transition-colors'
 						>
 							Privacy Policy
 						</a>{' '}
@@ -319,7 +319,7 @@ function ContactFormInner() {
 							href='https://policies.google.com/terms'
 							target='_blank'
 							rel='noopener noreferrer'
-							className='text-stone-700 hover:text-teal-800 underline underline-offset-2 transition-colors'
+							className='text-ink-secondary hover:text-accent underline underline-offset-2 transition-colors'
 						>
 							Terms of Service
 						</a>{' '}
@@ -358,7 +358,7 @@ export default function ContactForm() {
 		<GoogleReCaptchaProvider reCaptchaKey={recaptchaKey}>
 			<Suspense
 				fallback={
-					<div className='bg-white rounded-2xl border border-stone-200 p-8 sm:p-10 animate-pulse h-96' />
+					<div className='bg-surface rounded-xl border border-line p-8 sm:p-10 animate-pulse h-96' />
 				}
 			>
 				<ContactFormInner />

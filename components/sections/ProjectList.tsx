@@ -71,27 +71,21 @@ export default function ProjectList() {
 	const gridProjects = showSpotlight ? filteredProjects.slice(1) : filteredProjects
 
 	return (
-		<section className='w-full pt-28 sm:pt-36 pb-24 bg-[#FAFAF8] min-h-screen'>
+		<section className='w-full pt-28 sm:pt-36 pb-24 bg-canvas min-h-screen'>
 			<div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-				{/* Editorial Header */}
+				{/* Header */}
 				<div className='max-w-3xl mb-10 sm:mb-12 animate-fade-up'>
-					<div className='font-mono text-[11px] uppercase tracking-[0.16em] text-gblue-600 mb-2.5'>
-						01 / Directory
-					</div>
-					<h1 className='text-3xl sm:text-5xl font-semibold text-stone-950 tracking-[-0.03em] text-balance'>
-						Systems &amp;{' '}
-						<span className='font-serif italic font-normal text-gblue-600'>
-							applications
-						</span>
+					<h1 className='text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em] text-balance'>
+						Systems &amp; applications
 					</h1>
-					<p className='mt-3.5 text-base sm:text-lg text-stone-600 max-w-2xl leading-relaxed text-pretty'>
-						Production web platforms, native iOS apps, API middleware services, and database utilities architected for enterprise and client scale.
+					<p className='mt-3.5 text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed text-pretty'>
+						Production web platforms, native iOS apps, API middleware services, and database utilities.
 					</p>
 				</div>
 
-				{/* Controls Bar: Category Pills + Search Input */}
+				{/* Controls Bar: Category Tabs + Search Input */}
 				<div className='mb-10 sm:mb-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 animate-fade-up animation-delay-100'>
-					<div className='inline-flex p-1 rounded-full bg-[#F3F2EE] border border-stone-200/90 w-full sm:w-auto shrink-0'>
+					<div className='inline-flex p-1 rounded-lg bg-muted border border-line w-full sm:w-auto shrink-0'>
 						{categories.map((cat) => {
 							const isActive = activeCategory === cat.id
 							return (
@@ -100,20 +94,20 @@ export default function ProjectList() {
 									type='button'
 									onClick={() => startTransition(() => { void setActiveCategory(cat.id) })}
 									className={cn(
-										'relative flex-1 sm:flex-initial justify-center whitespace-nowrap px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer flex items-center gap-1.5 active:scale-[0.98]',
+										'relative flex-1 sm:flex-initial justify-center whitespace-nowrap px-4 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors duration-200 cursor-pointer flex items-center gap-1.5 active:scale-[0.98]',
 										isActive
-											? 'bg-stone-950 text-white shadow-sm'
-											: 'text-stone-600 hover:text-stone-950'
+											? 'bg-[var(--primary-btn-bg)] text-[var(--primary-btn-text)] shadow-sm'
+											: 'text-ink-secondary hover:text-ink'
 									)}
 								>
 									<span className='sm:hidden'>{cat.shortLabel}</span>
 									<span className='hidden sm:inline'>{cat.label}</span>
 									<span
 										className={cn(
-											'text-[11px] font-mono px-1.5 py-0.5 rounded-full transition-colors leading-none',
+											'text-[11px] font-mono px-1.5 py-0.5 rounded transition-colors leading-none',
 											isActive
-												? 'bg-stone-800 text-stone-200'
-												: 'bg-white text-stone-500 border border-stone-200/80'
+												? 'bg-surface/20 text-[var(--primary-btn-text)]'
+												: 'bg-surface text-ink-muted border border-line'
 										)}
 									>
 										{cat.count}
@@ -124,20 +118,20 @@ export default function ProjectList() {
 					</div>
 
 					<div className='relative w-full sm:max-w-md sm:ml-auto'>
-						<MagnifyingGlassIcon className='pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-400' />
+						<MagnifyingGlassIcon className='pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted' />
 						<input
 							type='text'
 							value={searchQuery}
 							onChange={(e) => setSearchQuery(e.target.value)}
 							placeholder='Search projects or tech...'
 							aria-label='Search projects or technologies'
-							className='w-full pl-10 pr-10 py-2 rounded-full bg-white border border-stone-200/90 text-sm text-stone-950 placeholder:text-stone-400 focus:outline-none focus:border-gblue-600 focus:ring-1 focus:ring-gblue-600 transition-colors'
+							className='w-full pl-10 pr-10 py-2 rounded-lg bg-surface border border-line text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-colors'
 						/>
 						{searchQuery && (
 							<button
 								type='button'
 								onClick={() => setSearchQuery('')}
-								className='absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-950 p-1 rounded-md'
+								className='absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink p-1 rounded-md'
 								aria-label='Clear search'
 							>
 								<XMarkIcon className='w-4 h-4' />
@@ -148,15 +142,15 @@ export default function ProjectList() {
 
 				{/* Results Meta */}
 				{(searchQuery || activeCategory !== 'all') && (
-					<div className='flex items-center justify-between mb-6 text-xs text-stone-500 px-1'>
+					<div className='flex items-center justify-between mb-6 text-xs text-ink-muted px-1'>
 						<span>
-							Showing <strong className='text-stone-950 font-mono'>{filteredProjects.length}</strong> of{' '}
+							Showing <strong className='text-ink font-mono'>{filteredProjects.length}</strong> of{' '}
 							<span className='font-mono'>{projectsData.length}</span> projects
 						</span>
 						<button
 							type='button'
 							onClick={clearFilters}
-							className='text-gblue-600 hover:text-stone-950 transition-colors font-medium cursor-pointer'
+							className='text-accent hover:text-ink transition-colors font-medium cursor-pointer'
 						>
 							Reset filters
 						</button>
@@ -186,18 +180,18 @@ export default function ProjectList() {
 						</div>
 					</div>
 				) : (
-					<div className='rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center max-w-lg mx-auto'>
-						<div className='w-12 h-12 rounded-full bg-gblue-50 border border-gblue-100 flex items-center justify-center mx-auto mb-4 text-gblue-600'>
+					<div className='rounded-xl border border-dashed border-line-strong bg-surface p-12 text-center max-w-lg mx-auto'>
+						<div className='w-12 h-12 rounded-lg bg-accent-soft border border-accent-border flex items-center justify-center mx-auto mb-4 text-accent'>
 							<FunnelIcon className='w-6 h-6' />
 						</div>
-						<h3 className='text-base font-semibold text-stone-950 mb-1.5'>No matching projects</h3>
-						<p className='text-sm text-stone-600 mb-6'>
+						<h3 className='text-base font-semibold text-ink mb-1.5'>No matching projects</h3>
+						<p className='text-sm text-ink-secondary mb-6'>
 							No projects found matching &ldquo;{searchQuery}&rdquo;. Try another term or reset your filters.
 						</p>
 						<button
 							type='button'
 							onClick={clearFilters}
-							className='px-5 py-2 rounded-full bg-stone-950 hover:bg-gblue-600 text-white text-xs font-medium active:scale-[0.98] transition-colors'
+							className='px-5 py-2 rounded-lg bg-[var(--primary-btn-bg)] hover:bg-accent text-[var(--primary-btn-text)] hover:text-white text-xs font-medium active:scale-[0.98] transition-colors'
 						>
 							Reset filters
 						</button>

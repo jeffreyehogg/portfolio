@@ -21,9 +21,10 @@ pnpm build      # Production build
 
 ## 3. Guidelines
 
-- **Verify changes**: Run `pnpm lint`, `pnpm typecheck`, and `pnpm build` after meaningful edits.
+- **Verification**: Verify proportional to the change—run `pnpm lint` and `pnpm typecheck` for code edits, and `pnpm build` before pushing or after routing, config, or structural changes.
 - **Server vs. Client Components**: Default to React Server Components (RSC); add `'use client'` only when a component needs state, browser APIs, or client-side interactivity.
-- **Server lifecycle**: Stop any dev servers or background processes after verification or pushing to GitHub.
+- **Server lifecycle**: Stop any dev servers or background processes when done.
+- **Context & token hygiene**: Search first (`rg`) and read targeted line ranges rather than whole files. Use the workspace skills (`.agents/skills/`), global skills, or active plugins best suited to the current task—treat them as flexible tools rather than a fixed checklist.
 
 ## 4. Positioning & Design Preferences
 
@@ -39,11 +40,6 @@ pnpm build      # Production build
 
 - **Next.js HMR Image Imports**: Avoid relative imports from `public/` inside client components (can trigger chunk module ID mismatches during HMR). Use string paths (`src='/images/...'`).
 - **Next.js 16 CLI Linting**: `next lint` is no longer a Next.js CLI command; keep `"lint": "eslint ."` in `package.json`.
-
-## 6. Workspace Skills (`.agents/skills/`)
-
-- **`nextjs-app-router-craft`**: Next.js 15/16 App Router, React 19, RSC boundaries, and Server Actions conventions.
-- **`seo-cwv-performance`**: Core Web Vitals (LCP, CLS, INP), metadata, OpenGraph images, and JSON-LD structured data.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Socials from './Socials'
 import Experience from './Experience'
+import BroadcastCredits from './BroadcastCredits'
 import { skillsData, educationData } from '../../lib/data'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import {
@@ -151,9 +152,11 @@ export default function AboutMe() {
 						</div>
 					</div>
 
-					{/* Right Column: Experience, Skills & Education */}
+					{/* Right Column: Experience, Broadcast, Skills & Education */}
 					<div className='lg:col-span-7 space-y-14 sm:space-y-16'>
 						<Experience />
+
+						<BroadcastCredits />
 
 						{/* Skills Section */}
 						<div className='pt-10 border-t border-line'>

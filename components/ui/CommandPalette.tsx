@@ -81,6 +81,15 @@ const baseCommandItems: CommandItem[] = [
 		icon: BriefcaseIcon,
 	},
 	{
+		id: 'nav-broadcast',
+		title: 'Broadcast & Sports Media Credits',
+		subtitle: 'ESPN, FOX, NBC Sports, CBS, Super Bowl 50 & 5x NBA Finals',
+		category: 'Experience',
+		href: '/about#broadcast',
+		icon: CpuChipIcon,
+		keywords: 'broadcast sports tv camera td espn fox nbc cbs apple tv super bowl nba finals warriors giants astros rockets texans',
+	},
+	{
 		id: 'exp-twfg',
 		title: 'TWFG Insurance — Software Engineer',
 		subtitle: 'Enterprise Insurance Systems, Full-Stack Web, APIs & SQL',

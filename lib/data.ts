@@ -65,6 +65,32 @@ export interface EducationItem {
 	degree: string
 }
 
+export interface BroadcastHighlight {
+	event: string
+	detail: string
+	role: string
+}
+
+export interface BroadcastLeagueGroup {
+	league: string
+	teams: string[]
+}
+
+export interface BroadcastBridgePoint {
+	broadcast: string
+	software: string
+}
+
+export interface BroadcastProfile {
+	years: string
+	summary: string
+	roles: string[]
+	networks: string[]
+	highlights: BroadcastHighlight[]
+	teamsByLeague: BroadcastLeagueGroup[]
+	bridgePoints: BroadcastBridgePoint[]
+}
+
 export const linkedInUrl = 'https://www.linkedin.com/in/jeffhogg/'
 export const githubUrl = 'https://github.com/jeffreyehogg'
 export const twitterUrl = 'https://x.com/jeffehogg'
@@ -581,3 +607,82 @@ export const servicesData: ServiceTier[] = [
 		mostPopular: false,
 	},
 ]
+
+export const broadcastData: BroadcastProfile = {
+	years: '10+ Years Live TV',
+	summary:
+		'Outside of software engineering, I have spent over a decade on live television crews—shooting NBA, MLB, NFL, NHL, MLS, and NCAA broadcasts across Houston and the San Francisco Bay Area.',
+	roles: [
+		'Broadcast Camera Operator',
+		'Technical Director (TD)',
+		'Jumbotron Director',
+		'Video Playback',
+	],
+	networks: [
+		'ESPN',
+		'FOX',
+		'NBC Sports',
+		'CBS',
+		'Apple TV / MLS Season Pass',
+		'Space City Home Network',
+		'NBC Sports Bay Area',
+		'Pac-12 Network',
+	],
+	highlights: [
+		{
+			event: 'Super Bowl 50',
+			detail: 'Denver Broncos vs. Carolina Panthers at Levi’s Stadium',
+			role: 'Broadcast Production Crew',
+		},
+		{
+			event: '5 Consecutive NBA Finals',
+			detail: 'Golden State Warriors championship runs (2015–2019)',
+			role: 'Camera Operator',
+		},
+		{
+			event: '2012 World Series Season',
+			detail: 'San Francisco Giants championship run',
+			role: 'Broadcast Production Intern',
+		},
+	],
+	teamsByLeague: [
+		{
+			league: 'NBA',
+			teams: ['Houston Rockets', 'Golden State Warriors', 'Sacramento Kings'],
+		},
+		{
+			league: 'MLB',
+			teams: ['Houston Astros', 'San Francisco Giants'],
+		},
+		{
+			league: 'NFL',
+			teams: ['Houston Texans', 'San Francisco 49ers'],
+		},
+		{
+			league: 'NHL',
+			teams: ['San Jose Sharks'],
+		},
+		{
+			league: 'MLS & NWSL',
+			teams: ['Houston Dynamo', 'Houston Dash', 'San Jose Earthquakes'],
+		},
+		{
+			league: 'NCAA',
+			teams: ['Stanford', 'Cal', 'Houston Athletics'],
+		},
+	],
+	bridgePoints: [
+		{
+			broadcast: 'Zero-retry live television',
+			software: 'Calm production incident triage, CI/CD checks, and uptime discipline',
+		},
+		{
+			broadcast: 'Multi-camera Technical Direction',
+			software: 'Clean API orchestration, middleware routing, and state management',
+		},
+		{
+			broadcast: 'Broadcast Engineering degree',
+			software: 'Systems thinking from physical signal chains to SQL and Swift',
+		},
+	],
+}

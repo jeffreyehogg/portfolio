@@ -34,14 +34,6 @@ export interface EngineeringPillar {
 	technologies: string[]
 }
 
-export interface ServiceTier {
-	title: string
-	description: string
-	features: string[]
-	cta: string
-	mostPopular: boolean
-}
-
 export interface CompanyLogo {
 	name: string
 	organization?: string
@@ -94,7 +86,6 @@ export interface BroadcastProfile {
 export const linkedInUrl = 'https://www.linkedin.com/in/jeffhogg/'
 export const githubUrl = 'https://github.com/jeffreyehogg'
 export const twitterUrl = 'https://x.com/jeffehogg'
-export const xUrl = twitterUrl
 
 export interface DonationProvider {
 	id: 'buymeacoffee' | 'kofi' | 'stripe' | 'paypal' | 'github'
@@ -563,48 +554,6 @@ export const trustedCompaniesData: CompanyLogo[] = [
 		impact:
 			'Engineered enterprise administration features in Angular & TypeScript, Cypress E2E regression suites, Jenkins pipelines, and Kibana/PagerDuty operations (at Cisco since 2013).',
 		current: false,
-	},
-]
-
-export const servicesData: ServiceTier[] = [
-	{
-		title: 'System Modernization & DevOps',
-		description:
-			'Transition manual deployments into automated CI/CD pipelines with containerized environments and Git workflows.',
-		features: [
-			'CI/CD automation (GitHub Actions)',
-			'Docker & Nginx containerization',
-			'Legacy server modernization',
-			'Monitoring & incident alerting',
-		],
-		cta: 'Discuss Infrastructure',
-		mostPopular: true,
-	},
-	{
-		title: 'API & Middleware Architecture',
-		description:
-			'Custom backend integrations to synchronize disparate systems, sanitize legacy datasets, and connect 3rd-party services.',
-		features: [
-			'Custom Node.js/TypeScript middleware',
-			'Distributed MS SQL & MySQL syncing',
-			'Secure REST API design',
-			'Complex data transformation & migration',
-		],
-		cta: 'Discuss Integration',
-		mostPopular: false,
-	},
-	{
-		title: 'Full-Stack Web Applications',
-		description:
-			'High-performance web applications built with Next.js, React 19, and serverless databases.',
-		features: [
-			'Modern Next.js App Router & Server Actions',
-			'Type-safe database architecture (Drizzle/Neon)',
-			'Secure user authentication',
-			'Fast page load times',
-		],
-		cta: 'Start a Project',
-		mostPopular: false,
 	},
 ]
 

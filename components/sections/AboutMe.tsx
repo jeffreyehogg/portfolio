@@ -20,8 +20,8 @@ const coreCapabilities = [
 	'Native iOS applications (Swift 6, SwiftUI, SwiftData)',
 	'REST APIs, backend services & third-party integrations (TypeScript, Python)',
 	'Relational databases & SQL (MS SQL Server, MySQL, PostgreSQL)',
-	'Automated deployments & tooling (GitHub Actions, Docker, Nginx, Vercel)',
-	'Custom Claude MCP extensions, connectors & AI developer workflows',
+	'Automated deployments & tooling (GitHub Actions, Docker, Vercel)',
+	'Modern AI-assisted developer workflows & tooling',
 ]
 
 export default function AboutMe() {

@@ -216,7 +216,7 @@ export const engineeringPillars: EngineeringPillar[] = [
 		description:
 			'Developing RESTful APIs, backend services, and TypeScript or Python integration layers that connect third-party platforms with internal databases.',
 		stats: 'Clean API Integrations',
-		technologies: ['TypeScript', 'Python', 'Node.js', 'REST APIs', 'Express', 'MCP'],
+		technologies: ['TypeScript', 'Python', 'Node.js', 'REST APIs', 'Express'],
 	},
 	{
 		id: 'database-systems',
@@ -492,19 +492,23 @@ export const projectsData: Project[] = [
 export const skillsData: SkillCategory[] = [
 	{
 		category: 'Languages & Frameworks',
-		list: 'TypeScript, JavaScript, Swift 6 (SwiftUI / SwiftData), Rust (WebAssembly), Node.js, React, Next.js, Angular, Python, Tailwind CSS',
+		list: 'TypeScript, JavaScript, HTML, CSS, Swift 6 (SwiftUI / SwiftData), Rust (WebAssembly), Node.js, React, Next.js, Angular, Python, Tailwind CSS',
 	},
 	{
 		category: 'Databases & DevOps',
-		list: 'Microsoft SQL Server, MySQL, PostgreSQL, Docker, Nginx, GitHub Actions, CI/CD, Git, Vercel',
+		list: 'Microsoft SQL Server, MySQL, PostgreSQL, Docker, GitHub Actions, CI/CD, Git, Vercel',
 	},
 	{
 		category: 'Tools & Practices',
-		list: 'REST APIs, Model Context Protocol (MCP), iOS / App Store Connect, Cypress, Kibana, Jenkins, PagerDuty, Agile/Scrum',
+		list: 'REST APIs, iOS / App Store Connect, Jira, Confluence, Kibana, Jenkins, PagerDuty, Agile/Scrum',
 	},
 ]
 
 export const educationData: EducationItem[] = [
+	{
+		school: 'UC Berkeley Extension',
+		degree: 'Certificate, Full-Stack Web Development (Jun – Dec 2020)',
+	},
 	{
 		school: 'San Francisco State University',
 		degree: 'B.A. in Broadcast & Electronic Communication Arts (2010 – 2012)',

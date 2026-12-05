@@ -405,6 +405,24 @@ export const projectsData: Project[] = [
 		featured: true,
 	},
 	{
+		title: 'iOS Ship Kit',
+		category: 'tools',
+		badge: 'Open Source • Template',
+		href: 'https://github.com/jeffreyehogg/ios-ship-kit',
+		githubUrl: 'https://github.com/jeffreyehogg/ios-ship-kit',
+		description:
+			'AI-agent-native template, App Review preflight linter, automated 9:41 screenshot framer, and zero-dependency App Store Connect API toolkit for shipping SwiftUI apps with XcodeGen & Xcode Cloud.',
+		imageUrl: '/images/projects/ios-ship-kit.png',
+		tags: ['Swift 6', 'XcodeGen', 'Xcode Cloud', 'App Store Connect API', 'Python', 'AI Agents'],
+		metrics: 'Zero Dependencies • Preflight Linter • Automated Screenshots & ASC API',
+		highlights: [
+			'Extracted from shipping 3 native SwiftUI apps (Aura, Tend, AlgoQuest) — combines declarative XcodeGen (`project.yml`), `AGENTS.md`, `APP_STORE.md`, and a drop-in AI agent skill (`SKILL.md`).',
+			'Zero-dependency Python + macOS `openssl`/`sips` toolchain: validates metadata limits, Guideline 2.3.7 pricing rules, multi-target versions, privacy manifests, and syncs directly with App Store Connect API v1.',
+			'Automates clean `9:41` Simulator UI test captures and native macOS CoreGraphics framing into alpha-free RGB PNGs (`6.9"`, `6.7"`, `6.3"`).',
+		],
+		featured: true,
+	},
+	{
 		title: 'AutoDBA',
 		category: 'tools',
 		href: 'https://autodba.jeffhogg.com',

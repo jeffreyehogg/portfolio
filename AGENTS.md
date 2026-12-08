@@ -8,7 +8,7 @@
 ## Guidelines
 - **Verify**: Run `pnpm lint` and `pnpm typecheck` for code edits; run `pnpm build` before pushing or after routing/config changes. Stop dev servers/background processes when done.
 - **RSC default**: Use Server Components by default; add `'use client'` only for state, browser APIs, or interactivity.
-- **Positioning & aesthetic**: Software Engineering (full-stack web, DevOps/CI/CD, APIs/DBs, native iOS `Aura` in Swift 6/SwiftUI/SwiftData) and **Broadcasting / Sports Media**. Keep UI clean, simple, and intuitive—concise copy, no walls of text.
+- **Positioning & aesthetic**: Software Engineering (full-stack web, DevOps/CI/CD, APIs/DBs, native iOS apps `Tend` & `Aura` in Swift 6/SwiftUI/SwiftData) and **Broadcasting / Sports Media**. Keep UI clean, simple, and intuitive—concise copy, no walls of text.
 
 ## Known Gotchas
 - **HMR image imports**: Use string paths (`src='/images/...'`) instead of relative `public/` imports in client components.

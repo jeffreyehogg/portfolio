@@ -162,8 +162,9 @@ export const freeAppsData: FreeAppInfo[] = [
 		description:
 			'100% free baby tracker & first foods guide. Log nursing, bottles, naps, diapers, and 66 starter foods in one tap—no login or ads.',
 		href: '/tend',
+		appStoreUrl: 'https://apps.apple.com/app/tend-baby-tracker/id6834921444',
 		iconUrl: '/tend/app-icon.png',
-		badge: 'iOS 18+ • Coming Soon',
+		badge: 'iOS 18+ • Live',
 		accentClass: 'bg-emerald-50 border-emerald-200/80 text-emerald-900',
 	},
 	{
@@ -206,7 +207,7 @@ export const engineeringPillars: EngineeringPillar[] = [
 		badge: 'Swift & SwiftUI',
 		description:
 			'Designing and shipping native iOS apps end-to-end—including Aura, Tend, and AlgoQuest—using Swift 6, SwiftUI, SwiftData, WidgetKit, and App Store Connect.',
-		stats: 'Shipped to the App Store',
+		stats: '2 Apps Live on the App Store',
 		technologies: ['Swift 6', 'SwiftUI', 'SwiftData', 'WidgetKit', 'CloudKit', 'App Store Connect'],
 	},
 	{
@@ -351,6 +352,32 @@ export const experienceData: ExperienceItem[] = [
 ]
 
 export const projectsData: Project[] = [
+	{
+		title: 'Tend — Baby Tracker & First Foods',
+		category: 'apps',
+		badge: 'iOS App • App Store',
+		href: 'https://apps.apple.com/app/tend-baby-tracker/id6834921444',
+		appStoreUrl: 'https://apps.apple.com/app/tend-baby-tracker/id6834921444',
+		description:
+			'Native iOS 18+ baby tracker and first-foods log for nursing, bottles, naps, diapers, and 66 starter foods—featuring interactive Lock Screen Live Activities, Siri Shortcuts, and 1-tap iMessage iCloud partner sync with zero logins or ads.',
+		imageUrl: '/tend/banner.png',
+		tags: [
+			'Swift 6',
+			'SwiftUI',
+			'SwiftData',
+			'CloudKit',
+			'ActivityKit & WidgetKit',
+			'App Intents & Siri',
+			'iOS 18+',
+		],
+		metrics: 'Live on App Store • Swift 6 & SwiftData • Live Activities, Siri & CloudKit',
+		highlights: [
+			'Published on the Apple App Store — built natively in Swift 6, SwiftUI, and SwiftData with zero third-party SDKs, zero accounts, and a calm Night Room mode designed for 2 a.m. feeds.',
+			'Supports interactive Lock Screen & Dynamic Island Live Activities (pause and switch nursing sides without unlocking), background-safe timers, quiet local feed reminders, and hands-free Siri Shortcuts.',
+			'Pairs 1-tap logging and 66 starter foods (covering all Big 9 allergens with age-matched 6m / 9m / 12m+ prep cards) with private iCloud sync and 1-tap iMessage partner sharing across separate Apple IDs.',
+		],
+		featured: true,
+	},
 	{
 		title: 'Aura — Audiobooks & Podcasts',
 		category: 'apps',

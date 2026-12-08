@@ -108,7 +108,7 @@ export default async function Image() {
 				{/* Bottom Highlight Chips */}
 				<div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
 					{[
-						'Aura (iOS App Store)',
+						'Tend & Aura (iOS App Store)',
 						'AlgoQuest (Rust WASM)',
 						'AutoDBA (MCP Server)',
 						'Webex Control Hub (Cisco)',

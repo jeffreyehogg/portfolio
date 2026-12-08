@@ -207,7 +207,7 @@ export default async function Image() {
 						</span>
 
 						{[
-							{ title: 'Aura — Audiobooks & Podcasts', meta: 'iOS App Store • Swift 6 / SwiftUI' },
+							{ title: 'Tend & Aura — Native iOS Apps', meta: '2 Apps Live on App Store • Swift 6 / SwiftUI' },
 							{ title: 'AlgoQuest', meta: '138KB Rust WASM • 6 Languages' },
 							{ title: 'AutoDBA', meta: 'Zero-DB SQL Optimizer & MCP Server' },
 						].map((item) => (

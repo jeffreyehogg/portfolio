@@ -52,5 +52,5 @@ jobs:
       - name: Run Typecheck
         run: pnpm typecheck
 
-      - name: Run Build
-        run: pnpm build
+      - name: Run Build (Cloudflare vinext)
+        run: pnpm run build:vinext

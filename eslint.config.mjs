@@ -1,3 +1,10 @@
 import nextCoreWebVitals from 'eslint-config-next/core-web-vitals'
 
-export default nextCoreWebVitals
+const eslintConfig = [
+	{
+		ignores: ['dist/**', '.vinext/**', '.cloudflare/**'],
+	},
+	...nextCoreWebVitals,
+]
+
+export default eslintConfig

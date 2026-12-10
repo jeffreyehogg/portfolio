@@ -66,9 +66,12 @@ export async function sendEmail(
 				response: recaptchaToken,
 			}),
 		})
-		const recaptchaData = await recaptchaRes.json()
+		const recaptchaData = (await recaptchaRes.json()) as {
+			success?: boolean
+			score?: number
+		}
 
-		if (!recaptchaData.success || recaptchaData.score < 0.5) {
+		if (!recaptchaData.success || (recaptchaData.score ?? 0) < 0.5) {
 			return {
 				status: 'error',
 				message: 'reCAPTCHA validation failed. Are you a robot?',

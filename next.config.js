@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-module.exports = {
+const nextConfig = {
 	experimental: {
 		agentUpgrade: 'security',
 	},
@@ -9,11 +9,6 @@ module.exports = {
 			{
 				protocol: 'https',
 				hostname: 'i.ytimg.com',
-				pathname: '/**',
-			},
-			{
-				protocol: 'https',
-				hostname: 'uew8wzjetllsk5wf.public.blob.vercel-storage.com',
 				pathname: '/**',
 			},
 			{
@@ -50,3 +45,5 @@ module.exports = {
 		]
 	},
 }
+
+export default nextConfig

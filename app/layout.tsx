@@ -5,8 +5,6 @@ import Footer from '../components/layout/Footer'
 import ScrollProgress from '../components/ui/ScrollProgress'
 import ScrollToTop from '../components/ui/ScrollToTop'
 import StructuredData from '../components/seo/StructuredData'
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import '../styles/globals.css'
 
@@ -114,8 +112,13 @@ export default function RootLayout({
 					<Footer />
 				</div>
 				<ScrollToTop />
-				<Analytics />
-				<SpeedInsights />
+				{process.env.NODE_ENV === 'production' && (
+					<script
+						defer
+						src='https://static.cloudflareinsights.com/beacon.min.js'
+						data-cf-beacon='{"token": "49d8848992884be9a60696c11fa42647"}'
+					/>
+				)}
 			</body>
 		</html>
 	)

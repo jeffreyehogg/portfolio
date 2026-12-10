@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
-    "target": "ES6",
+    "target": "ES2022",
     "lib": [
       "dom",
       "dom.iterable",
-      "ES6"
+      "ES2022"
     ],
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
@@ -33,12 +33,12 @@
   },
   "include": [
     "next-env.d.ts",
+    ".cloudflare/types",
     "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    "**/*.tsx"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "dist"
   ]
 }

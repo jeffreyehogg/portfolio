@@ -9,6 +9,8 @@ export default defineConfig({
     name: "jeffhogg-portfolio",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-10",
+    domains: ["jeffhogg.com", "www.jeffhogg.com"],
+    previewUrls: true,
     observability: {
       enabled: true,
     },

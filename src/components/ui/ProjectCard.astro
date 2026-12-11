@@ -10,6 +10,8 @@ interface Props {
 
 const { project, modalId, priorityImage = false, variant = 'default' } = Astro.props
 const isSpotlight = variant === 'spotlight'
+const isContain = project.imageFit === 'contain'
+const imageFitClass = isContain ? 'object-contain' : 'object-cover'
 const displayTags = project.tags.slice(0, isSpotlight ? 7 : 5)
 const remainingCount = project.tags.length - displayTags.length
 const hasHighlights = Boolean(project.highlights && project.highlights.length > 0)
@@ -21,7 +23,10 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 	isSpotlight ? (
 		<article class='group relative grid grid-cols-1 lg:grid-cols-12 rounded-2xl bg-surface border border-line overflow-hidden hover:border-line-strong transition-colors duration-200'>
 			<!-- Left: Large Visual Preview -->
-			<div class='relative lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[340px] w-full overflow-hidden bg-muted border-b lg:border-b-0 lg:border-r border-line'>
+			<div
+				class='relative lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[340px] w-full overflow-hidden bg-muted border-b lg:border-b-0 lg:border-r border-line'
+				style={project.imageBg ? `background-color: ${project.imageBg};` : undefined}
+			>
 				<a
 					href={project.href}
 					target='_blank'
@@ -33,7 +38,10 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 						alt={project.title}
 						loading={priorityImage ? 'eager' : 'lazy'}
 						fetchpriority={priorityImage ? 'high' : undefined}
-						class='w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.02]'
+						class:list={[
+							'w-full h-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.02]',
+							imageFitClass,
+						]}
 					/>
 				</a>
 				<div class='absolute top-3.5 left-3.5 z-10 pointer-events-none'>
@@ -148,7 +156,10 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 	) : (
 		<article class='group relative flex flex-col rounded-2xl bg-surface border border-line overflow-hidden hover:border-line-strong transition-colors duration-200'>
 			<!-- Project Image Header -->
-			<div class='relative aspect-[16/10] w-full overflow-hidden bg-muted border-b border-line'>
+			<div
+				class='relative aspect-[16/10] w-full overflow-hidden bg-muted border-b border-line'
+				style={project.imageBg ? `background-color: ${project.imageBg};` : undefined}
+			>
 				<a
 					href={project.href}
 					target='_blank'
@@ -160,7 +171,10 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 						alt={project.title}
 						loading={priorityImage ? 'eager' : 'lazy'}
 						fetchpriority={priorityImage ? 'high' : undefined}
-						class='w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]'
+						class:list={[
+							'w-full h-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]',
+							imageFitClass,
+						]}
 					/>
 					<!-- Subtle Hover Overlay -->
 					<div class='absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-20 bg-black/40'>

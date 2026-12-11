@@ -6,6 +6,8 @@ export interface Project {
 	badge?: string
 	description: string
 	imageUrl: string
+	imageFit?: 'cover' | 'contain'
+	imageBg?: string
 	tags: string[]
 	category?: 'apps' | 'tools'
 	learnings?: string
@@ -361,6 +363,8 @@ export const projectsData: Project[] = [
 		description:
 			'Native iOS 18+ baby tracker and first-foods log for nursing, bottles, naps, diapers, and 66 starter foods—featuring interactive Lock Screen Live Activities, Siri Shortcuts, and 1-tap iMessage iCloud partner sync with zero logins or ads.',
 		imageUrl: '/tend/banner.png',
+		imageFit: 'contain',
+		imageBg: '#0D211A',
 		tags: [
 			'Swift 6',
 			'SwiftUI',

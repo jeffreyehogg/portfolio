@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "jeffhogg-portfolio",
+	"main": "./dist/_worker.js/index.js",
+	"compatibility_date": "2026-12-10",
+	"compatibility_flags": ["nodejs_compat"],
+	"preview_urls": true,
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"vars": {
+		"PUBLIC_TURNSTILE_SITEKEY": "0x4AAAAAAGqJzmRrkaYY-Dyw"
+	},
+	"routes": [
+		{ "pattern": "jeffhogg.com", "custom_domain": true },
+		{ "pattern": "www.jeffhogg.com", "custom_domain": true }
+	]
+}

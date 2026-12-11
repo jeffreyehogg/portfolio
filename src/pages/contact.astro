@@ -1,0 +1,325 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+const turnstileSiteKey =
+	import.meta.env.PUBLIC_TURNSTILE_SITEKEY ?? '0x4AAAAAAGqJzmRrkaYY-Dyw'
+const inputClasses =
+	'block w-full rounded-full border-0 px-4 py-2.5 text-ink ring-1 ring-inset ring-line placeholder:text-ink-muted focus:ring-2 focus:ring-inset focus:ring-accent sm:text-sm bg-canvas focus:bg-surface focus:outline-none transition-colors'
+---
+
+<BaseLayout
+	title='Contact'
+	description='Get in touch with Jeff Hogg for full-stack web engineering, native iOS apps, and API integration.'
+	canonicalPath='/contact'
+>
+	<div class='w-full min-h-screen bg-canvas pt-28 sm:pt-36 pb-20 px-4 sm:px-6 lg:px-8'>
+		<div class='max-w-3xl mx-auto'>
+			<div class='mb-10 sm:mb-12 animate-fade-up'>
+				<h1 class='text-3xl font-semibold text-ink sm:text-5xl tracking-[-0.03em] text-balance'>
+					Get in touch
+				</h1>
+				<p class='mt-3.5 text-base sm:text-lg text-ink-secondary max-w-xl leading-relaxed text-pretty'>
+					Have a web app, native iOS project, or API integration in mind? Send a message below.
+				</p>
+			</div>
+
+			{
+				!turnstileSiteKey ? (
+					<div class='rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 p-5'>
+						<h2 class='text-sm font-semibold text-amber-900 dark:text-amber-200'>
+							Configuration Missing
+						</h2>
+						<p class='mt-1.5 text-sm text-amber-800 dark:text-amber-300/90'>
+							Cloudflare Turnstile site key (<code class='font-mono text-xs'>PUBLIC_TURNSTILE_SITEKEY</code>) is not configured. Contact form is currently disabled.
+						</p>
+					</div>
+				) : (
+					<div class='bg-surface rounded-2xl border border-line p-6 sm:p-9 animate-fade-up animation-delay-100'>
+						<form
+							id='contact-form'
+							action='/api/contact'
+							method='POST'
+							class='grid grid-cols-1 gap-y-5 sm:grid-cols-2 sm:gap-x-6'
+						>
+							<div>
+								<label for='firstName' class='block text-xs font-medium text-ink-secondary pl-1'>
+									First name
+								</label>
+								<div class='mt-1.5'>
+									<input
+										type='text'
+										name='firstName'
+										id='firstName'
+										autocomplete='given-name'
+										required
+										class={inputClasses}
+									/>
+								</div>
+								<p data-field-error='firstName' role='alert' class='hidden text-xs text-red-600 dark:text-red-400 mt-1.5 pl-1' />
+							</div>
+
+							<div>
+								<label for='lastName' class='block text-xs font-medium text-ink-secondary pl-1'>
+									Last name
+								</label>
+								<div class='mt-1.5'>
+									<input
+										type='text'
+										name='lastName'
+										id='lastName'
+										autocomplete='family-name'
+										required
+										class={inputClasses}
+									/>
+								</div>
+								<p data-field-error='lastName' role='alert' class='hidden text-xs text-red-600 dark:text-red-400 mt-1.5 pl-1' />
+							</div>
+
+							<div class='sm:col-span-2'>
+								<label for='email' class='block text-xs font-medium text-ink-secondary pl-1'>
+									Email
+								</label>
+								<div class='mt-1.5'>
+									<input
+										id='email'
+										name='email'
+										type='email'
+										autocomplete='email'
+										required
+										class={inputClasses}
+									/>
+								</div>
+								<p data-field-error='email' role='alert' class='hidden text-xs text-red-600 dark:text-red-400 mt-1.5 pl-1' />
+							</div>
+
+							<div class='sm:col-span-2'>
+								<div class='flex justify-between px-1'>
+									<label for='phone' class='block text-xs font-medium text-ink-secondary'>
+										Phone
+									</label>
+									<span class='text-xs text-ink-muted'>Optional</span>
+								</div>
+								<div class='mt-1.5'>
+									<input
+										type='tel'
+										name='phone'
+										id='phone'
+										autocomplete='tel'
+										class={inputClasses}
+									/>
+								</div>
+							</div>
+
+							<div class='sm:col-span-2'>
+								<label for='subject' class='block text-xs font-medium text-ink-secondary pl-1'>
+									Subject
+								</label>
+								<div class='mt-1.5'>
+									<input
+										type='text'
+										name='subject'
+										id='subject'
+										required
+										class={inputClasses}
+									/>
+								</div>
+								<p data-field-error='subject' role='alert' class='hidden text-xs text-red-600 dark:text-red-400 mt-1.5 pl-1' />
+							</div>
+
+							<div class='sm:col-span-2'>
+								<div class='flex justify-between px-1'>
+									<label for='message' class='block text-xs font-medium text-ink-secondary'>
+										Message
+									</label>
+									<span id='message-counter' class='text-xs font-mono text-ink-muted'>
+										0 / 500
+									</span>
+								</div>
+								<div class='mt-1.5'>
+									<textarea
+										id='message'
+										name='message'
+										rows='4'
+										required
+										maxlength='500'
+										class='block w-full rounded-2xl border-0 px-4 py-3 text-ink ring-1 ring-inset ring-line placeholder:text-ink-muted focus:ring-2 focus:ring-inset focus:ring-accent sm:text-sm bg-canvas focus:bg-surface focus:outline-none transition-colors resize-none'
+									/>
+								</div>
+								<p data-field-error='message' role='alert' class='hidden text-xs text-red-600 dark:text-red-400 mt-1.5 pl-1' />
+							</div>
+
+							<!-- Status Banner -->
+							<div class='col-span-1 sm:col-span-2' role='status' aria-live='polite'>
+								<div
+									id='contact-success'
+									class='hidden rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 p-4'
+								>
+									<div class='flex items-center gap-3'>
+										<svg class='h-5 w-5 text-emerald-700 dark:text-emerald-400 shrink-0' fill='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+											<path
+												fill-rule='evenodd'
+												d='M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z'
+												clip-rule='evenodd'
+											/>
+										</svg>
+										<p class='text-sm font-medium text-emerald-900 dark:text-emerald-200'>
+											Message sent successfully!
+										</p>
+									</div>
+								</div>
+
+								<div
+									id='contact-error'
+									class='hidden rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 p-4'
+								>
+									<div class='flex items-center gap-3'>
+										<svg class='h-5 w-5 text-red-600 dark:text-red-400 shrink-0' fill='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+											<path
+												fill-rule='evenodd'
+												d='M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm-1.72 6.97a.75.75 0 1 0-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 1 0 1.06 1.06L12 13.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L13.06 12l1.72-1.72a.75.75 0 1 0-1.06-1.06L12 10.94l-1.72-1.72Z'
+												clip-rule='evenodd'
+											/>
+										</svg>
+										<p id='contact-error-text' class='text-sm font-medium text-red-800 dark:text-red-200' />
+									</div>
+								</div>
+							</div>
+
+							<!-- Turnstile Widget + Submit -->
+							<div class='col-span-1 sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-line'>
+								<div
+									id='contact-turnstile'
+									data-sitekey={turnstileSiteKey}
+									class='min-h-[65px]'
+								/>
+								<button
+									id='contact-submit-btn'
+									type='submit'
+									class='w-full sm:w-auto inline-flex items-center justify-center py-2.5 px-7 border border-transparent rounded-full text-sm font-medium text-[var(--primary-btn-text)] bg-[var(--primary-btn-bg)] hover:bg-accent hover:text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.98] transition-all duration-200 cursor-pointer shrink-0'
+								>
+									Send message
+								</button>
+							</div>
+						</form>
+					</div>
+				)
+			}
+		</div>
+	</div>
+</BaseLayout>
+
+<script>
+	type TurnstileApi = {
+		render: (
+			container: HTMLElement,
+			options: { sitekey: string; action: string; theme?: 'auto' | 'light' | 'dark' }
+		) => string
+		reset: (widgetId: string) => void
+	}
+
+	const form = document.getElementById('contact-form') as HTMLFormElement | null
+	const subjectInput = document.getElementById('subject') as HTMLInputElement | null
+	const messageInput = document.getElementById('message') as HTMLTextAreaElement | null
+	const counterEl = document.getElementById('message-counter')
+	const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null
+	const successEl = document.getElementById('contact-success')
+	const errorEl = document.getElementById('contact-error')
+	const errorText = document.getElementById('contact-error-text')
+	const turnstileContainer = document.getElementById('contact-turnstile')
+
+	const serviceParam = new URLSearchParams(window.location.search).get('service')
+	if (serviceParam && subjectInput && !subjectInput.value) {
+		subjectInput.value = `Inquiry: ${serviceParam}`
+	}
+
+	messageInput?.addEventListener('input', () => {
+		if (counterEl) counterEl.textContent = `${messageInput.value.length} / 500`
+	})
+
+	if (form && turnstileContainer) {
+		const turnstileWindow = window as Window & { turnstile?: TurnstileApi }
+		let widgetId: string | undefined
+
+		const renderWidget = () => {
+			if (!turnstileWindow.turnstile || widgetId !== undefined) return
+			const sitekey = turnstileContainer.dataset.sitekey
+			if (!sitekey) return
+			widgetId = turnstileWindow.turnstile.render(turnstileContainer, {
+				sitekey,
+				action: 'contact',
+				theme: 'auto',
+			})
+		}
+
+		if (turnstileWindow.turnstile) {
+			renderWidget()
+		} else {
+			const script = document.createElement('script')
+			script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+			script.async = true
+			script.addEventListener('load', renderWidget, { once: true })
+			document.head.appendChild(script)
+		}
+
+		const clearFieldErrors = () => {
+			form.querySelectorAll<HTMLElement>('[data-field-error]').forEach((el) => {
+				el.textContent = ''
+				el.classList.add('hidden')
+			})
+		}
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault()
+			clearFieldErrors()
+			successEl?.classList.add('hidden')
+			errorEl?.classList.add('hidden')
+
+			if (submitBtn) {
+				submitBtn.disabled = true
+				submitBtn.textContent = 'Sending...'
+			}
+
+			try {
+				const formData = new FormData(form)
+				const res = await fetch('/api/contact', {
+					method: 'POST',
+					body: formData,
+				})
+				const data = (await res.json()) as {
+					status: 'success' | 'error'
+					message: string
+					errors?: Record<string, string[]>
+				}
+
+				if (res.ok && data.status === 'success') {
+					successEl?.classList.remove('hidden')
+					form.reset()
+					if (counterEl) counterEl.textContent = '0 / 500'
+				} else {
+					if (data.errors) {
+						Object.entries(data.errors).forEach(([field, messages]) => {
+							const errNode = form.querySelector<HTMLElement>(`[data-field-error="${field}"]`)
+							if (errNode && messages?.[0]) {
+								errNode.textContent = messages[0]
+								errNode.classList.remove('hidden')
+							}
+						})
+					}
+					if (errorText) errorText.textContent = data.message || 'Something went wrong. Please try again.'
+					errorEl?.classList.remove('hidden')
+				}
+			} catch {
+				if (errorText) errorText.textContent = 'Network error. Please try again.'
+				errorEl?.classList.remove('hidden')
+			} finally {
+				if (submitBtn) {
+					submitBtn.disabled = false
+					submitBtn.textContent = 'Send message'
+				}
+				if (widgetId !== undefined) {
+					turnstileWindow.turnstile?.reset(widgetId)
+				}
+			}
+		})
+	}
+</script>

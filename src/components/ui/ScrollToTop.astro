@@ -1,0 +1,33 @@
+<button
+	id='scroll-to-top-btn'
+	type='button'
+	class='fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 p-2.5 rounded-full bg-surface/95 backdrop-blur-md border border-line text-ink-secondary hover:text-ink hover:border-line-strong transition-all duration-200 shadow-sm cursor-pointer active:scale-95 opacity-0 pointer-events-none translate-y-2'
+	aria-label='Scroll to top'
+>
+	<svg class='w-4 h-4' fill='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+		<path
+			fill-rule='evenodd'
+			d='M11.47 2.47a.75.75 0 0 1 1.06 0l7.5 7.5a.75.75 0 1 1-1.06 1.06l-6.22-6.22V21a.75.75 0 0 1-1.5 0V4.81l-6.22 6.22a.75.75 0 1 1-1.06-1.06l7.5-7.5Z'
+			clip-rule='evenodd'
+		/>
+	</svg>
+</button>
+
+<script>
+	const btn = document.getElementById('scroll-to-top-btn')
+	if (btn) {
+		const toggle = () => {
+			const show = window.scrollY > 500
+			btn.classList.toggle('opacity-0', !show)
+			btn.classList.toggle('pointer-events-none', !show)
+			btn.classList.toggle('translate-y-2', !show)
+		}
+		window.addEventListener('scroll', toggle, { passive: true })
+		toggle()
+
+		btn.addEventListener('click', () => {
+			const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+		})
+	}
+</script>

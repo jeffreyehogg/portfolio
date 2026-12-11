@@ -1,0 +1,98 @@
+---
+import '../styles/global.css'
+import Navbar from '../components/layout/Navbar.astro'
+import Footer from '../components/layout/Footer.astro'
+import ScrollProgress from '../components/ui/ScrollProgress.astro'
+import ScrollToTop from '../components/ui/ScrollToTop.astro'
+import StructuredData from '../components/seo/StructuredData.astro'
+
+interface Props {
+	title?: string
+	description?: string
+	canonicalPath?: string
+	ogImage?: string
+}
+
+const {
+	title,
+	description = 'Software Engineer building full-stack web applications (TypeScript, Angular, React, Next.js), native Swift iOS apps, REST APIs, and SQL-backed services.',
+	canonicalPath = Astro.url.pathname,
+	ogImage = '/images/headshots/me.jpg',
+} = Astro.props
+
+const siteOrigin = 'https://www.jeffhogg.com'
+const pageTitle = title ? `${title} | Jeff Hogg` : 'Jeff Hogg | Software Engineer'
+const canonicalUrl = new URL(canonicalPath, siteOrigin).toString()
+const resolvedOgImage = new URL(ogImage, siteOrigin).toString()
+const isProd = import.meta.env.PROD
+---
+
+<!doctype html>
+<html lang='en'>
+	<head>
+		<meta charset='utf-8' />
+		<meta name='viewport' content='width=device-width, initial-scale=1' />
+		<meta name='color-scheme' content='light dark' />
+		<meta name='theme-color' media='(prefers-color-scheme: light)' content='#F8F9FB' />
+		<meta name='theme-color' media='(prefers-color-scheme: dark)' content='#0B0F17' />
+
+		<title>{pageTitle}</title>
+		<meta name='description' content={description} />
+		<link rel='canonical' href={canonicalUrl} />
+
+		<meta property='og:title' content={pageTitle} />
+		<meta property='og:description' content={description} />
+		<meta property='og:url' content={canonicalUrl} />
+		<meta property='og:site_name' content='Jeff Hogg' />
+		<meta property='og:type' content='website' />
+		<meta property='og:locale' content='en_US' />
+		<meta property='og:image' content={resolvedOgImage} />
+
+		<meta name='twitter:card' content='summary_large_image' />
+		<meta name='twitter:title' content={pageTitle} />
+		<meta name='twitter:description' content={description} />
+		<meta name='twitter:creator' content='@jeffehogg' />
+		<meta name='twitter:image' content={resolvedOgImage} />
+
+		<link rel='icon' href='/icon.svg' type='image/svg+xml' />
+		<link rel='icon' href='/favicon.ico' sizes='32x32' />
+		<link rel='apple-touch-icon' href='/apple-touch-icon.png' />
+
+		<link rel='preconnect' href='https://fonts.googleapis.com' />
+		<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+		<link
+			href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
+			rel='stylesheet'
+		/>
+
+		<StructuredData />
+		<slot name='head' />
+	</head>
+	<body class='bg-canvas font-sans antialiased text-ink'>
+		<a
+			href='#main-content'
+			class='sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-surface focus:text-ink focus:border focus:border-line-strong focus:rounded-full focus:shadow-lg focus:outline-none'
+		>
+			Skip to main content
+		</a>
+		<ScrollProgress />
+		<div class='flex flex-col min-h-screen'>
+			<Navbar />
+			<main id='main-content' class='flex-1 flex flex-col'>
+				<slot />
+			</main>
+			<Footer />
+		</div>
+		<ScrollToTop />
+		{
+			isProd && (
+				<script
+					is:inline
+					defer
+					src='https://static.cloudflareinsights.com/beacon.min.js'
+					data-cf-beacon='{"token": "49d8848992884be9a60696c11fa42647"}'
+				/>
+			)
+		}
+	</body>
+</html>

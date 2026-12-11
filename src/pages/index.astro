@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Hero from '../components/sections/Hero.astro'
+import FeaturedProjects from '../components/sections/FeaturedProjects.astro'
+import EngineeringPillars from '../components/sections/EngineeringPillars.astro'
+import Trusted from '../components/sections/Trusted.astro'
+import BroadcastStrip from '../components/sections/BroadcastStrip.astro'
+---
+
+<BaseLayout canonicalPath='/'>
+	<div class='flex flex-col'>
+		<Hero />
+		<FeaturedProjects />
+		<EngineeringPillars />
+		<Trusted />
+		<BroadcastStrip />
+	</div>
+</BaseLayout>

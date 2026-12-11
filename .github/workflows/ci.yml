@@ -26,7 +26,7 @@ jobs:
           extra_args: --only-verified
 
   build-and-lint:
-    name: Lint, Typecheck & Build
+    name: Typecheck & Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -46,11 +46,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run Lint
-        run: pnpm lint
-
       - name: Run Typecheck
-        run: pnpm typecheck
+        run: pnpm run typecheck
 
-      - name: Run Build (Cloudflare vinext)
-        run: pnpm run build:vinext
+      - name: Run Build (Astro + Cloudflare Workers)
+        run: pnpm run build

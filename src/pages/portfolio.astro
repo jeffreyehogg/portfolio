@@ -1,0 +1,296 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { projectsData } from '../lib/data'
+import ProjectCard from '../components/ui/ProjectCard.astro'
+
+const categories = [
+	{ id: 'all', label: 'All', shortLabel: 'All', count: projectsData.length },
+	{
+		id: 'apps',
+		label: 'Web & mobile apps',
+		shortLabel: 'Apps',
+		count: projectsData.filter((p) => p.category === 'apps').length,
+	},
+	{
+		id: 'tools',
+		label: 'Tools & systems',
+		shortLabel: 'Tools',
+		count: projectsData.filter((p) => p.category === 'tools').length,
+	},
+] as const
+
+const spotlightProject = projectsData[0]
+---
+
+<BaseLayout
+	title='Projects'
+	description='Production web platforms, native iOS apps, API middleware services, and database utilities built by Jeff Hogg.'
+	canonicalPath='/portfolio'
+>
+	<section class='w-full pt-28 sm:pt-36 pb-24 bg-canvas min-h-screen'>
+		<div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+			<!-- Header -->
+			<div class='max-w-3xl mb-10 sm:mb-12 animate-fade-up'>
+				<h1 class='text-3xl sm:text-5xl font-semibold text-ink tracking-[-0.03em] text-balance'>
+					Systems &amp; applications
+				</h1>
+				<p class='mt-3.5 text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed text-pretty'>
+					Production web platforms, native iOS apps, API middleware services, and database utilities.
+				</p>
+			</div>
+
+			<!-- Controls Bar: Pill Category Tabs + Pill Search Input -->
+			<div class='mb-10 sm:mb-12 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 animate-fade-up animation-delay-100'>
+				<div
+					role='tablist'
+					aria-label='Filter projects by category'
+					class='inline-flex p-1 rounded-full bg-muted border border-line w-full sm:w-auto shrink-0'
+				>
+					{
+						categories.map((cat) => (
+							<button
+								type='button'
+								role='tab'
+								data-category-btn={cat.id}
+								aria-selected={cat.id === 'all' ? 'true' : 'false'}
+								class:list={[
+									'relative flex-1 sm:flex-initial justify-center whitespace-nowrap px-4 py-1.5 text-xs sm:text-sm font-medium rounded-full transition-colors duration-200 cursor-pointer flex items-center gap-1.5 active:scale-[0.98]',
+									cat.id === 'all'
+										? 'bg-[var(--primary-btn-bg)] text-[var(--primary-btn-text)] shadow-sm'
+										: 'text-ink-secondary hover:text-ink',
+								]}
+							>
+								<span class='sm:hidden'>{cat.shortLabel}</span>
+								<span class='hidden sm:inline'>{cat.label}</span>
+								<span
+									data-category-count
+									class:list={[
+										'text-[11px] font-mono px-2 py-0.5 rounded-full transition-colors leading-none',
+										cat.id === 'all'
+											? 'bg-surface/20 text-[var(--primary-btn-text)]'
+											: 'bg-surface text-ink-muted border border-line',
+									]}
+								>
+									{cat.count}
+								</span>
+							</button>
+						))
+					}
+				</div>
+
+				<div class='relative w-full sm:max-w-md sm:ml-auto'>
+					<svg
+						class='pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted'
+						fill='none'
+						viewBox='0 0 24 24'
+						stroke-width='1.75'
+						stroke='currentColor'
+						aria-hidden='true'
+					>
+						<path
+							stroke-linecap='round'
+							stroke-linejoin='round'
+							d='m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z'
+						/>
+					</svg>
+					<input
+						id='project-search-input'
+						type='text'
+						placeholder='Search projects or tech...'
+						aria-label='Search projects or technologies'
+						class='w-full pl-11 pr-10 py-2.5 rounded-full bg-surface border border-line text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-colors'
+					/>
+					<button
+						id='project-search-clear'
+						type='button'
+						class='hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink p-1.5 rounded-full hover:bg-muted transition-colors cursor-pointer'
+						aria-label='Clear search'
+					>
+						<svg class='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='currentColor' aria-hidden='true'>
+							<path stroke-linecap='round' stroke-linejoin='round' d='M6 18 18 6M6 6l12 12' />
+						</svg>
+					</button>
+				</div>
+			</div>
+
+			<!-- Results Meta -->
+			<div id='project-results-meta' class='hidden items-center justify-between mb-6 text-xs text-ink-muted px-1'>
+				<span>
+					Showing <strong id='project-results-count' class='text-ink font-mono'>{projectsData.length}</strong> of{' '}
+					<span class='font-mono'>{projectsData.length}</span> projects
+				</span>
+				<button
+					type='button'
+					data-reset-filters
+					class='text-accent hover:text-ink transition-colors font-medium cursor-pointer'
+				>
+					Reset filters
+				</button>
+			</div>
+
+			<!-- Spotlight (shown when category=all and no search query) -->
+			<div id='project-spotlight-wrapper' class='mb-7'>
+				{
+					spotlightProject && (
+						<ProjectCard
+							project={spotlightProject}
+							modalId='portfolio-spotlight-modal'
+							variant='spotlight'
+							priorityImage
+						/>
+					)
+				}
+			</div>
+
+			<!-- Project Grid -->
+			<div id='project-grid' class='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
+				{
+					projectsData.map((project, idx) => (
+						<div
+							data-project-card
+							data-is-first={idx === 0 ? 'true' : 'false'}
+							data-category={project.category ?? 'apps'}
+							data-search={`${project.title} ${project.description} ${project.tags.join(' ')}`.toLowerCase()}
+							class={idx === 0 ? 'hidden' : undefined}
+						>
+							<ProjectCard project={project} modalId={`portfolio-modal-${idx}`} />
+						</div>
+					))
+				}
+			</div>
+
+			<!-- Empty State -->
+			<div
+				id='project-empty-state'
+				class='hidden rounded-2xl border border-dashed border-line-strong bg-surface p-12 text-center max-w-lg mx-auto'
+			>
+				<div class='w-12 h-12 rounded-full bg-accent-soft border border-accent-border flex items-center justify-center mx-auto mb-4 text-accent'>
+					<svg class='w-6 h-6' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' aria-hidden='true'>
+						<path stroke-linecap='round' stroke-linejoin='round' d='M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z' />
+					</svg>
+				</div>
+				<h3 class='text-base font-semibold text-ink mb-1.5'>No matching projects</h3>
+				<p class='text-sm text-ink-secondary mb-6'>
+					No projects found matching your filter. Try another term or reset your filters.
+				</p>
+				<button
+					type='button'
+					data-reset-filters
+					class='px-5 py-2.5 rounded-full bg-[var(--primary-btn-bg)] hover:bg-accent text-[var(--primary-btn-text)] hover:text-white text-xs font-medium active:scale-[0.98] transition-colors cursor-pointer'
+				>
+					Reset filters
+				</button>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<script>
+	const validCategories = new Set(['all', 'apps', 'tools'])
+	const params = new URLSearchParams(window.location.search)
+	const initialCat = params.get('category')
+	let activeCategory = initialCat && validCategories.has(initialCat) ? initialCat : 'all'
+	let searchQuery = params.get('q') ?? ''
+
+	const categoryBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category-btn]'))
+	const searchInput = document.getElementById('project-search-input') as HTMLInputElement | null
+	const clearBtn = document.getElementById('project-search-clear')
+	const resultsMeta = document.getElementById('project-results-meta')
+	const resultsCount = document.getElementById('project-results-count')
+	const spotlightWrapper = document.getElementById('project-spotlight-wrapper')
+	const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'))
+	const emptyState = document.getElementById('project-empty-state')
+	const resetBtns = document.querySelectorAll('[data-reset-filters]')
+
+	if (searchInput) searchInput.value = searchQuery
+
+	const syncUrl = () => {
+		const next = new URL(window.location.href)
+		if (activeCategory === 'all') next.searchParams.delete('category')
+		else next.searchParams.set('category', activeCategory)
+		if (searchQuery.trim()) next.searchParams.set('q', searchQuery.trim())
+		else next.searchParams.delete('q')
+		window.history.replaceState({}, '', next.pathname + next.search)
+	}
+
+	const render = () => {
+		const q = searchQuery.trim().toLowerCase()
+		const showSpotlight = activeCategory === 'all' && !q
+
+		categoryBtns.forEach((btn) => {
+			const isActive = btn.dataset.categoryBtn === activeCategory
+			btn.setAttribute('aria-selected', String(isActive))
+			btn.classList.toggle('bg-[var(--primary-btn-bg)]', isActive)
+			btn.classList.toggle('text-[var(--primary-btn-text)]', isActive)
+			btn.classList.toggle('shadow-sm', isActive)
+			btn.classList.toggle('text-ink-secondary', !isActive)
+			btn.classList.toggle('hover:text-ink', !isActive)
+
+			const countBadge = btn.querySelector('[data-category-count]')
+			if (countBadge) {
+				countBadge.classList.toggle('bg-surface/20', isActive)
+				countBadge.classList.toggle('text-[var(--primary-btn-text)]', isActive)
+				countBadge.classList.toggle('bg-surface', !isActive)
+				countBadge.classList.toggle('text-ink-muted', !isActive)
+				countBadge.classList.toggle('border', !isActive)
+				countBadge.classList.toggle('border-line', !isActive)
+			}
+		})
+
+		clearBtn?.classList.toggle('hidden', !searchQuery)
+		spotlightWrapper?.classList.toggle('hidden', !showSpotlight)
+
+		let visibleCount = 0
+		cards.forEach((card) => {
+			const matchesCat = activeCategory === 'all' || card.dataset.category === activeCategory
+			const matchesQ = !q || (card.dataset.search ?? '').includes(q)
+			const matches = matchesCat && matchesQ
+			if (matches) visibleCount++
+
+			const hideInGrid = !matches || (showSpotlight && card.dataset.isFirst === 'true')
+			card.classList.toggle('hidden', hideInGrid)
+		})
+
+		if (resultsMeta && resultsCount) {
+			const isFiltered = activeCategory !== 'all' || Boolean(q)
+			resultsMeta.classList.toggle('hidden', !isFiltered)
+			resultsMeta.classList.toggle('flex', isFiltered)
+			resultsCount.textContent = String(visibleCount)
+		}
+
+		emptyState?.classList.toggle('hidden', visibleCount > 0)
+		syncUrl()
+	}
+
+	categoryBtns.forEach((btn) => {
+		btn.addEventListener('click', () => {
+			activeCategory = btn.dataset.categoryBtn ?? 'all'
+			render()
+		})
+	})
+
+	searchInput?.addEventListener('input', () => {
+		searchQuery = searchInput.value
+		render()
+	})
+
+	clearBtn?.addEventListener('click', () => {
+		searchQuery = ''
+		if (searchInput) {
+			searchInput.value = ''
+			searchInput.focus()
+		}
+		render()
+	})
+
+	resetBtns.forEach((btn) => {
+		btn.addEventListener('click', () => {
+			activeCategory = 'all'
+			searchQuery = ''
+			if (searchInput) searchInput.value = ''
+			render()
+		})
+	})
+
+	render()
+</script>

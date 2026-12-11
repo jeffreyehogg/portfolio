@@ -1,0 +1,331 @@
+---
+import { githubUrl, linkedInUrl, projectsData } from '../../lib/data'
+
+interface CommandItem {
+	id: string
+	title: string
+	subtitle?: string
+	category: 'Quick Actions' | 'Navigation' | 'Experience' | 'Projects & Systems'
+	href: string
+	external?: boolean
+	shortcut?: string
+	keywords: string
+}
+
+const baseItems: CommandItem[] = [
+	{
+		id: 'act-contact',
+		title: 'Send a Message',
+		subtitle: 'Open contact & inquiry form',
+		category: 'Quick Actions',
+		href: '/contact',
+		shortcut: 'Form',
+		keywords: 'email message contact hire consultation inquiry',
+	},
+	{
+		id: 'act-resume',
+		title: 'Download Resume (PDF)',
+		subtitle: 'View or save full engineering resume',
+		category: 'Quick Actions',
+		href: '/Jeff_Hogg_Resume.pdf',
+		external: true,
+		shortcut: 'PDF',
+		keywords: 'cv resume pdf download',
+	},
+	{
+		id: 'act-github',
+		title: 'GitHub Profile',
+		category: 'Quick Actions',
+		href: githubUrl,
+		external: true,
+		keywords: 'github source code repositories',
+	},
+	{
+		id: 'act-linkedin',
+		title: 'LinkedIn Profile',
+		category: 'Quick Actions',
+		href: linkedInUrl,
+		external: true,
+		keywords: 'linkedin social network connect',
+	},
+	{
+		id: 'nav-home',
+		title: 'Home',
+		category: 'Navigation',
+		href: '/',
+		keywords: 'home landing',
+	},
+	{
+		id: 'nav-projects',
+		title: 'Systems & Projects Directory',
+		category: 'Navigation',
+		href: '/portfolio',
+		keywords: 'projects portfolio systems apps tools',
+	},
+	{
+		id: 'nav-about',
+		title: 'About & Career Timeline',
+		category: 'Navigation',
+		href: '/about',
+		keywords: 'about bio experience resume career',
+	},
+	{
+		id: 'nav-broadcast',
+		title: 'Broadcast & Sports Media Credits',
+		subtitle: 'ESPN, FOX, NBC Sports, CBS, Super Bowl 50 & 5x NBA Finals',
+		category: 'Experience',
+		href: '/about#broadcast',
+		keywords:
+			'broadcast sports tv camera td espn fox nbc cbs apple tv super bowl nba finals warriors giants astros rockets texans',
+	},
+	{
+		id: 'exp-twfg',
+		title: 'TWFG Insurance — Software Engineer',
+		subtitle: 'Enterprise Insurance Systems, Full-Stack Web, APIs & SQL',
+		category: 'Experience',
+		href: '/about#experience',
+		keywords:
+			'twfg insurance woodlands financial group software engineer react typescript node sql apis',
+	},
+	{
+		id: 'exp-lgi',
+		title: 'LGI Homes — Web & Data Administrator',
+		subtitle: 'Full-Stack Web Apps, Node.js Middleware, Docker CI/CD & SQL DBA',
+		category: 'Experience',
+		href: '/about#experience',
+		keywords:
+			'lgi homes web data administrator devops sql mysql docker nginx github actions middleware',
+	},
+	{
+		id: 'exp-cisco',
+		title: 'Cisco — Software Engineer',
+		subtitle: 'Webex Calling Control Hub, Angular, TypeScript, Cypress',
+		category: 'Experience',
+		href: '/about#experience',
+		keywords: 'cisco webex angular cypress jenkins',
+	},
+	{
+		id: 'exp-freelance',
+		title: 'Freelance — Software Engineer',
+		subtitle: 'Next.js, Vercel, Python/SQL Data Migrations',
+		category: 'Experience',
+		href: '/about#experience',
+		keywords: 'freelance nextjs python etl',
+	},
+]
+
+const projectItems: CommandItem[] = projectsData.map((project) => ({
+	id: `proj-${project.title.toLowerCase().replace(/\s+/g, '-')}`,
+	title: project.title,
+	subtitle: project.tags.slice(0, 4).join(' • '),
+	category: 'Projects & Systems',
+	href: project.href,
+	external: true,
+	shortcut: project.category === 'tools' ? 'System' : 'App',
+	keywords: `${project.tags.join(' ')} ${project.description} ${project.metrics ?? ''}`,
+}))
+
+const allItems: CommandItem[] = [...baseItems, ...projectItems]
+const categories: CommandItem['category'][] = [
+	'Quick Actions',
+	'Navigation',
+	'Experience',
+	'Projects & Systems',
+]
+---
+
+<dialog
+	id='command-palette-dialog'
+	aria-label='Quick Search'
+	class='m-auto mt-16 sm:mt-24 w-[calc(100%-2rem)] max-w-xl rounded-2xl bg-surface text-ink border border-line-strong shadow-2xl p-0 overflow-hidden'
+>
+	<div class='divide-y divide-line'>
+		<div class='relative flex items-center'>
+			<svg
+				class='pointer-events-none absolute left-4 h-5 w-5 text-ink-muted'
+				fill='none'
+				viewBox='0 0 24 24'
+				stroke-width='1.5'
+				stroke='currentColor'
+				aria-hidden='true'
+			>
+				<path
+					stroke-linecap='round'
+					stroke-linejoin='round'
+					d='m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z'
+				/>
+			</svg>
+			<input
+				id='command-palette-input'
+				type='text'
+				autocomplete='off'
+				placeholder='Search projects, tech (Swift, WASM, Docker), or actions...'
+				class='h-13 w-full border-0 bg-transparent pl-11 pr-16 text-ink placeholder:text-ink-muted focus:ring-0 focus:outline-none text-sm'
+			/>
+			<button
+				id='command-palette-close'
+				type='button'
+				aria-label='Close command palette'
+				class='absolute right-3.5 hidden sm:inline-flex items-center px-2.5 py-0.5 text-[10px] font-mono text-ink-secondary hover:text-ink bg-muted hover:border-line-strong rounded-full border border-line transition-colors cursor-pointer'
+			>
+				ESC
+			</button>
+		</div>
+
+		<div id='command-palette-list' class='max-h-96 overflow-y-auto p-2 space-y-2'>
+			{
+				categories.map((category) => {
+					const items = allItems.filter((item) => item.category === category)
+					return (
+						<div class='cmd-group space-y-0.5' data-category={category}>
+							<div class='px-3 pt-1.5 pb-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-muted'>
+								{category}
+							</div>
+							{items.map((item) => (
+								<a
+									href={item.href}
+									target={item.external ? '_blank' : undefined}
+									rel={item.external ? 'noopener noreferrer' : undefined}
+									data-cmd-item
+									data-search={`${item.title} ${item.category} ${item.subtitle ?? ''} ${item.keywords}`.toLowerCase()}
+									class='cmd-option group flex cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm text-ink hover:bg-muted data-[active=true]:bg-[var(--primary-btn-bg)] data-[active=true]:text-[var(--primary-btn-text)] transition-colors'
+								>
+									<div class='flex flex-col min-w-0'>
+										<span class='font-medium truncate leading-snug'>{item.title}</span>
+										{item.subtitle && (
+											<span class='text-xs font-normal truncate leading-snug text-ink-secondary group-data-[active=true]:text-[var(--primary-btn-text)] group-data-[active=true]:opacity-75'>
+												{item.subtitle}
+											</span>
+										)}
+									</div>
+									{item.shortcut && (
+										<kbd class='px-2 py-0.5 text-[10px] font-mono rounded-full shrink-0 bg-muted text-ink-secondary border border-line group-data-[active=true]:bg-surface/20 group-data-[active=true]:text-[var(--primary-btn-text)] group-data-[active=true]:border-current/20'>
+											{item.shortcut}
+										</kbd>
+									)}
+								</a>
+							))}
+						</div>
+					)
+				})
+			}
+
+			<div id='command-palette-empty' class='hidden py-12 px-6 text-center text-sm text-ink-secondary'>
+				<p>No results found.</p>
+				<p class='mt-1 text-xs text-ink-muted'>
+					Try searching for &ldquo;Tend&rdquo;, &ldquo;AutoDBA&rdquo;, &ldquo;WASM&rdquo;, or &ldquo;resume&rdquo;.
+				</p>
+			</div>
+		</div>
+
+		<div class='flex items-center justify-between px-4 py-2.5 text-xs text-ink-muted bg-canvas font-mono'>
+			<div class='flex items-center gap-1.5'>
+				<span>Navigate</span>
+				<span class='px-1.5 py-0.5 rounded-full bg-surface border border-line text-ink-secondary'>↑</span>
+				<span class='px-1.5 py-0.5 rounded-full bg-surface border border-line text-ink-secondary'>↓</span>
+			</div>
+			<div class='flex items-center gap-1.5'>
+				<span>Open</span>
+				<span class='px-1.5 py-0.5 rounded-full bg-surface border border-line text-ink-secondary'>↵</span>
+			</div>
+		</div>
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.getElementById('command-palette-dialog') as HTMLDialogElement | null
+	const input = document.getElementById('command-palette-input') as HTMLInputElement | null
+	const closeBtn = document.getElementById('command-palette-close')
+	const emptyState = document.getElementById('command-palette-empty')
+	const triggers = document.querySelectorAll('[data-open-command-palette]')
+
+	if (dialog && input) {
+		const groups = Array.from(dialog.querySelectorAll<HTMLElement>('.cmd-group'))
+		const allOptions = Array.from(dialog.querySelectorAll<HTMLAnchorElement>('[data-cmd-item]'))
+		let activeIndex = 0
+
+		const getVisibleOptions = () => allOptions.filter((el) => !el.classList.contains('hidden'))
+
+		const setActive = (index: number) => {
+			const visible = getVisibleOptions()
+			visible.forEach((el) => (el.dataset.active = 'false'))
+			if (visible.length === 0) return
+			activeIndex = ((index % visible.length) + visible.length) % visible.length
+			const current = visible[activeIndex]
+			current.dataset.active = 'true'
+			current.scrollIntoView({ block: 'nearest' })
+		}
+
+		const filterItems = (query: string) => {
+			const q = query.trim().toLowerCase()
+			let totalVisible = 0
+
+			groups.forEach((group) => {
+				const items = Array.from(group.querySelectorAll<HTMLAnchorElement>('[data-cmd-item]'))
+				let groupVisible = 0
+				items.forEach((item) => {
+					const matches = !q || (item.dataset.search ?? '').includes(q)
+					item.classList.toggle('hidden', !matches)
+					if (matches) groupVisible++
+				})
+				group.classList.toggle('hidden', groupVisible === 0)
+				totalVisible += groupVisible
+			})
+
+			emptyState?.classList.toggle('hidden', totalVisible > 0)
+			setActive(0)
+		}
+
+		const openPalette = () => {
+			if (!dialog.open) {
+				input.value = ''
+				filterItems('')
+				dialog.showModal()
+				input.focus()
+			}
+		}
+
+		triggers.forEach((btn) => btn.addEventListener('click', openPalette))
+		closeBtn?.addEventListener('click', () => dialog.close())
+
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog) dialog.close()
+		})
+
+		allOptions.forEach((opt) => {
+			opt.addEventListener('click', () => dialog.close())
+			opt.addEventListener('mouseenter', () => {
+				const visible = getVisibleOptions()
+				const idx = visible.indexOf(opt)
+				if (idx !== -1) setActive(idx)
+			})
+		})
+
+		input.addEventListener('input', () => filterItems(input.value))
+
+		input.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowDown') {
+				e.preventDefault()
+				setActive(activeIndex + 1)
+			} else if (e.key === 'ArrowUp') {
+				e.preventDefault()
+				setActive(activeIndex - 1)
+			} else if (e.key === 'Enter') {
+				const visible = getVisibleOptions()
+				const current = visible[activeIndex]
+				if (current) {
+					e.preventDefault()
+					current.click()
+				}
+			}
+		})
+
+		window.addEventListener('keydown', (e) => {
+			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+				e.preventDefault()
+				if (dialog.open) dialog.close()
+				else openPalette()
+			}
+		})
+	}
+</script>

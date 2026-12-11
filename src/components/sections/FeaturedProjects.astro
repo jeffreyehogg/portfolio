@@ -1,0 +1,61 @@
+---
+import { projectsData } from '../../lib/data'
+import ProjectCard from '../ui/ProjectCard.astro'
+
+const featured = projectsData.filter((p) => p.featured)
+const [spotlight, ...secondary] = featured
+---
+
+<section class='cv-auto relative py-20 sm:py-24 bg-muted border-b border-line'>
+	<div class='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+		<div class='flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-4'>
+			<div>
+				<h2 class='text-3xl sm:text-4xl font-semibold text-ink tracking-[-0.025em]'>
+					Featured projects
+				</h2>
+				<p class='mt-2.5 text-base sm:text-lg text-ink-secondary max-w-2xl text-pretty'>
+					Production web platforms, native iOS apps, and developer tools built for scale.
+				</p>
+			</div>
+
+			<a
+				href='/portfolio'
+				class='inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface border border-line text-sm font-medium text-ink hover:text-accent hover:border-accent-border transition-colors group active:scale-[0.98] shrink-0 w-fit'
+			>
+				View all projects
+				<svg
+					class='w-4 h-4 group-hover:translate-x-1 transition-transform'
+					fill='none'
+					viewBox='0 0 24 24'
+					stroke-width='1.75'
+					stroke='currentColor'
+					aria-hidden='true'
+				>
+					<path stroke-linecap='round' stroke-linejoin='round' d='M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3' />
+				</svg>
+			</a>
+		</div>
+
+		<div class='space-y-6 sm:space-y-7'>
+			{
+				spotlight && (
+					<ProjectCard
+						project={spotlight}
+						modalId='featured-modal-0'
+						variant='spotlight'
+						priorityImage
+					/>
+				)
+			}
+			{
+				secondary.length > 0 && (
+					<div class='grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7'>
+						{secondary.map((project, idx) => (
+							<ProjectCard project={project} modalId={`featured-modal-${idx + 1}`} />
+						))}
+					</div>
+				)
+			}
+		</div>
+	</div>
+</section>

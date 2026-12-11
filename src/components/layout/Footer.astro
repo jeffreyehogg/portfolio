@@ -1,0 +1,150 @@
+---
+import { githubUrl, linkedInUrl, twitterUrl } from '../../lib/data'
+
+const pathname = Astro.url.pathname
+const isContactPage = pathname === '/contact' || pathname === '/contact/'
+const currentYear = new Date().getFullYear()
+
+const mainNav = [
+	{ name: 'Home', href: '/' },
+	{ name: 'Projects', href: '/portfolio' },
+	{ name: 'About', href: '/about' },
+	{ name: 'Contact', href: '/contact' },
+]
+---
+
+<footer class='bg-muted border-t border-line relative z-10'>
+	<div class='max-w-7xl mx-auto py-14 sm:py-16 px-4 sm:px-6 lg:px-8'>
+		{
+			!isContactPage && (
+				<div class='mb-14 rounded-2xl bg-surface border border-line p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6'>
+					<div class='max-w-2xl'>
+						<div class='flex items-center gap-2 font-mono text-xs text-ink-secondary mb-3'>
+							<span class='h-2 w-2 rounded-full bg-status motion-safe:animate-pulse shrink-0' />
+							<span>Open to engineering discussions</span>
+						</div>
+						<h2 class='text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.025em] text-balance'>
+							Start a conversation
+						</h2>
+						<p class='mt-2.5 text-sm sm:text-base text-ink-secondary leading-relaxed text-pretty'>
+							Have a web app, native iOS project, or API integration in mind? Send a message directly.
+						</p>
+					</div>
+
+					<div class='flex flex-wrap items-center gap-3 shrink-0'>
+						<a
+							href='/contact'
+							class='inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-sm font-medium text-[var(--primary-btn-text)] bg-[var(--primary-btn-bg)] hover:bg-accent hover:text-white transition-colors duration-200 active:scale-[0.98]'
+						>
+							<svg
+								class='w-4 h-4'
+								fill='none'
+								viewBox='0 0 24 24'
+								stroke-width='1.5'
+								stroke='currentColor'
+								aria-hidden='true'
+							>
+								<path
+									stroke-linecap='round'
+									stroke-linejoin='round'
+									d='M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75'
+								/>
+							</svg>
+							Send a message
+						</a>
+						<a
+							href='/Jeff_Hogg_Resume.pdf'
+							target='_blank'
+							rel='noopener noreferrer'
+							class='inline-flex items-center gap-2 px-5 py-2.5 sm:py-3 rounded-full text-sm font-medium text-ink-secondary bg-canvas hover:bg-muted hover:border-line-strong hover:text-ink border border-line transition-colors duration-200 active:scale-[0.98]'
+						>
+							<svg
+								class='w-4 h-4 text-ink-muted'
+								fill='none'
+								viewBox='0 0 24 24'
+								stroke-width='1.5'
+								stroke='currentColor'
+								aria-hidden='true'
+							>
+								<path
+									stroke-linecap='round'
+									stroke-linejoin='round'
+									d='M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3'
+								/>
+							</svg>
+							Resume PDF
+						</a>
+					</div>
+				</div>
+			)
+		}
+
+		<!-- Bottom Footer Bar -->
+		<div class='flex flex-col sm:flex-row items-center justify-between gap-6'>
+			<nav class='flex flex-wrap justify-center sm:justify-start gap-x-7 gap-y-2' aria-label='Footer'>
+				{
+					mainNav.map((item) => (
+						<a
+							href={item.href}
+							class='text-sm text-ink-secondary hover:text-ink transition-colors duration-200 font-medium'
+						>
+							{item.name}
+						</a>
+					))
+				}
+			</nav>
+
+			<div class='flex items-center gap-2'>
+				<a
+					href={linkedInUrl}
+					aria-label='LinkedIn'
+					target='_blank'
+					rel='noreferrer'
+					class='p-2.5 rounded-full bg-surface border border-line text-ink-secondary hover:text-ink hover:border-line-strong transition-colors duration-200'
+				>
+					<svg class='h-4 w-4' fill='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+						<path
+							fill-rule='evenodd'
+							d='M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z'
+							clip-rule='evenodd'
+						/>
+					</svg>
+				</a>
+				<a
+					href={githubUrl}
+					aria-label='GitHub'
+					target='_blank'
+					rel='noreferrer'
+					class='p-2.5 rounded-full bg-surface border border-line text-ink-secondary hover:text-ink hover:border-line-strong transition-colors duration-200'
+				>
+					<svg class='h-4 w-4' fill='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+						<path
+							fill-rule='evenodd'
+							d='M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z'
+							clip-rule='evenodd'
+						/>
+					</svg>
+				</a>
+				<a
+					href={twitterUrl}
+					aria-label='X'
+					target='_blank'
+					rel='noreferrer'
+					class='p-2.5 rounded-full bg-surface border border-line text-ink-secondary hover:text-ink hover:border-line-strong transition-colors duration-200'
+				>
+					<svg class='h-4 w-4' fill='currentColor' viewBox='0 0 24 24' aria-hidden='true'>
+						<path d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' />
+					</svg>
+				</a>
+			</div>
+		</div>
+
+		<!-- Copyright -->
+		<div class='mt-8 border-t border-line pt-6 pb-10 sm:pb-0 sm:pr-14 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-muted'>
+			<p>&copy; {currentYear} Jeff Hogg. All rights reserved.</p>
+			<p class='font-mono text-[11px] text-ink-muted'>
+				Built with Astro, TypeScript &amp; Tailwind CSS on Cloudflare Workers.
+			</p>
+		</div>
+	</div>
+</footer>

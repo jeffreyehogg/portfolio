@@ -1,77 +1,30 @@
 {
   "name": "portfolio",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "dev:vinext": "vite dev --port 3001",
-    "build:vinext": "vite build",
-    "start:vinext": "vite preview",
-    "deploy:vinext": "vinext-cloudflare deploy"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "typecheck": "astro check && tsc --noEmit",
+    "deploy": "astro build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
-    "@headlessui/react": "^2.2.10",
-    "@heroicons/react": "^2.2.0",
-    "@t3-oss/env-nextjs": "^0.13.11",
-    "@vinext/cloudflare": "^1.5.1",
-    "clsx": "^2.1.1",
-    "framer-motion": "^12.23.24",
-    "next": "^16.4.6",
-    "nuqs": "^2.10.2",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1",
-    "react-google-recaptcha-v3": "^1.11.0",
-    "react-server-dom-webpack": "^19.3.1",
+    "@astrojs/cloudflare": "^12.6.12",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^5.16.6",
     "resend": "^6.30.0",
-    "tailwind-merge": "^3.4.0",
-    "vinext": "^1.4.8",
+    "tailwindcss": "^4.1.18",
     "zod": "^4.6.6"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.2",
-    "@tailwindcss/aspect-ratio": "^0.4.2",
-    "@tailwindcss/forms": "^0.5.9",
-    "@tailwindcss/typography": "^0.5.15",
+    "@astrojs/check": "^0.9.6",
     "@types/node": "^22.15.0",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "@vitejs/plugin-react": "^6.3.1",
-    "@vitejs/plugin-rsc": "^0.5.41",
-    "autoprefixer": "^10.4.20",
-    "cf": "^1.0.0",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.6",
-    "postcss": "^8.5.28",
-    "tailwindcss": "^3.4.13",
     "typescript": "^5.9.3",
-    "vite": "8.3.0"
+    "wrangler": "^4.14.0"
   },
-  "packageManager": "pnpm@10.21.0",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "workerd"
-    ],
-    "overrides": {
-      "ajv": "^6.14.0",
-      "brace-expansion@1": "^1.1.18",
-      "brace-expansion@2": "^2.1.4",
-      "browserslist": "^4.28.7",
-      "flatted": "^3.4.2",
-      "js-yaml": "^4.3.2",
-      "minimatch@3": "^3.1.4",
-      "minimatch@9": "^9.0.7",
-      "minimatch@<11.0.8": "^11.0.8",
-      "next": "^16.4.6",
-      "postcss": "^8.5.28",
-      "postcss-selector-parser": "^7.1.6",
-      "sharp": "^0.35.5",
-      "source-map-js": "^1.2.2",
-      "zod": "^4.6.6"
-    }
-  },
-  "type": "module"
+  "packageManager": "pnpm@10.21.0"
 }

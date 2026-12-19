@@ -1,13 +1,21 @@
 ---
+import { Image } from 'astro:assets'
+import aqShot01 from '../../assets/algoquest/01_quest_dungeon.png'
+import aqShot02 from '../../assets/algoquest/02_binary_search.png'
+import aqShot03 from '../../assets/algoquest/03_world_map.png'
+import aqShot04 from '../../assets/algoquest/04_trace_mode.png'
+import aqShot05 from '../../assets/algoquest/05_profile_themes.png'
+import aqAppIcon from '../../assets/algoquest/app-icon.png'
+import aqBanner from '../../assets/algoquest/banner.png'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import BackgroundBlobs from '../../components/ui/BackgroundBlobs.astro'
 
 const screenshots = [
-	{ src: '/algoquest/01_quest_dungeon.png', title: 'Dungeon Quests', caption: 'Dual-mode Smart Tokens & full code editor' },
-	{ src: '/algoquest/02_binary_search.png', title: 'Live Visualizers', caption: 'Step-by-step O(log n) & data-structure state' },
-	{ src: '/algoquest/03_world_map.png', title: '5 Handcrafted Worlds', caption: '18 quests from variables to sliding windows' },
-	{ src: '/algoquest/04_trace_mode.png', title: 'Bug Hunts & Traces', caption: 'Read & Trace challenges + Daily Rune puzzles' },
-	{ src: '/algoquest/05_profile_themes.png', title: 'Free Progression', caption: 'Earn stars to unlock Hero Themes & badges' },
+	{ src: aqShot01, title: 'Dungeon Quests', caption: 'Dual-mode Smart Tokens & full code editor' },
+	{ src: aqShot02, title: 'Live Visualizers', caption: 'Step-by-step O(log n) & data-structure state' },
+	{ src: aqShot03, title: '5 Handcrafted Worlds', caption: '18 quests from variables to sliding windows' },
+	{ src: aqShot04, title: 'Bug Hunts & Traces', caption: 'Read & Trace challenges + Daily Rune puzzles' },
+	{ src: aqShot05, title: 'Free Progression', caption: 'Earn stars to unlock Hero Themes & badges' },
 ] as const
 
 const features = [
@@ -71,7 +79,7 @@ const faqs = [
 	title='AlgoQuest — Code & Algorithms'
 	description='Learn Swift, Python, and core algorithms through playable dungeon quests and live data-structure visualizers—100% free, 100% offline, with no login, no ads, and no paywalls.'
 	canonicalPath='/algoquest'
-	ogImage='/algoquest/banner.png'
+	ogImage='/og/algoquest.jpg'
 >
 	<div class='min-h-screen bg-slate-950 relative overflow-hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8'>
 		<div class='absolute inset-0 pointer-events-none opacity-20'>
@@ -83,13 +91,15 @@ const faqs = [
 				<div class='flex justify-center mb-5'>
 					<div class='relative'>
 						<div class='absolute -inset-2 rounded-3xl bg-emerald-500/25 blur-xl pointer-events-none' />
-						<img
-							src='/algoquest/app-icon.png'
+						<Image
+							src={aqAppIcon}
 							alt='AlgoQuest app icon'
-							width='84'
-							height='84'
+							width={168}
+							height={168}
+							format='webp'
+							quality={85}
 							loading='eager'
-							class='relative rounded-[20px] border border-emerald-400/30 shadow-2xl shadow-emerald-950/60'
+							class='relative w-[84px] h-[84px] rounded-[20px] border border-emerald-400/30 shadow-2xl shadow-emerald-950/60'
 						/>
 					</div>
 				</div>
@@ -106,10 +116,7 @@ const faqs = [
 				</p>
 
 				<div class='mt-8 flex flex-wrap items-center justify-center gap-4'>
-					<span
-						aria-disabled='true'
-						class='inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/20 cursor-default'
-					>
+					<span class='inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-semibold text-sm shadow-lg shadow-emerald-500/20 cursor-default'>
 						<svg class='w-4 h-4 fill-current' viewBox='0 0 24 24' aria-hidden='true'>
 							<path d='M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-1.99.6-2.63 1.35-.57.65-.98 1.71-.85 2.73.99.08 2.02-.51 2.56-1.23z' />
 						</svg>
@@ -137,10 +144,15 @@ const faqs = [
 			</header>
 
 			<div class='relative aspect-[2400/1254] w-full rounded-2xl overflow-hidden border border-emerald-500/20 shadow-2xl shadow-black/60 mb-14 bg-slate-950'>
-				<img
-					src='/algoquest/banner.png'
+				<Image
+					src={aqBanner}
 					alt='AlgoQuest — Code Algorithms. Play Offline. Free. Swift & Python coding puzzles on iOS'
+					widths={[640, 1024, 1440]}
+					sizes='(min-width: 1024px) 1024px, 100vw'
+					format='webp'
+					quality={82}
 					loading='eager'
+					fetchpriority='high'
 					class='w-full h-full object-cover'
 				/>
 			</div>
@@ -158,11 +170,12 @@ const faqs = [
 						screenshots.map((shot) => (
 							<figure class='group rounded-2xl bg-slate-900/60 border border-white/[0.08] hover:border-emerald-500/35 p-2.5 transition-colors'>
 								<div class='overflow-hidden rounded-[18px] border border-white/[0.08] bg-black'>
-									<img
+									<Image
 										src={shot.src}
 										alt={`AlgoQuest ${shot.title} screen — ${shot.caption}`}
-										width='1320'
-										height='2868'
+										width={440}
+										format='webp'
+										quality={80}
 										loading='lazy'
 										class='w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300'
 									/>
@@ -222,7 +235,7 @@ const faqs = [
 				</div>
 			</section>
 
-			<div class='border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4'>
+			<div class='border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4'>
 				<a href='/' class='inline-flex items-center gap-1.5 hover:text-slate-300 transition-colors'>
 					← Back to jeffhogg.com
 				</a>

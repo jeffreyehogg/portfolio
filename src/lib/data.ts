@@ -1,3 +1,18 @@
+import type { ImageMetadata } from 'astro'
+import algoquestAppIcon from '../assets/algoquest/app-icon.png'
+import ciscoLogo from '../assets/logos/cisco.webp'
+import algoquestImg from '../assets/projects/algoquest.png'
+import auraIcon from '../assets/projects/aura-icon.png'
+import auraImg from '../assets/projects/aura.png'
+import autodbaImg from '../assets/projects/autodba.png'
+import controlhubImg from '../assets/projects/controlhub.png'
+import iosShipKitImg from '../assets/projects/ios-ship-kit.png'
+import portfolioImg from '../assets/projects/portfolio.png'
+import texasTintImg from '../assets/projects/texas-tint.png'
+import visionImg from '../assets/projects/vision.png'
+import tendAppIcon from '../assets/tend/app-icon.png'
+import tendBanner from '../assets/tend/banner.png'
+
 export interface Project {
 	title: string
 	href: string
@@ -5,7 +20,7 @@ export interface Project {
 	appStoreUrl?: string
 	badge?: string
 	description: string
-	imageUrl: string
+	image: ImageMetadata
 	imageFit?: 'cover' | 'contain'
 	imageBg?: string
 	tags: string[]
@@ -39,7 +54,7 @@ export interface EngineeringPillar {
 export interface CompanyLogo {
 	name: string
 	organization?: string
-	imageUrl?: string
+	imageUrl?: string | ImageMetadata
 	width?: number
 	height?: number
 	role: string
@@ -141,7 +156,7 @@ export interface FreeAppInfo {
 	description: string
 	href: string
 	appStoreUrl?: string
-	iconUrl?: string
+	icon?: ImageMetadata
 	badge: string
 	accentClass: string
 }
@@ -154,7 +169,7 @@ export const freeAppsData: FreeAppInfo[] = [
 			'100% free classic audiobooks and podcasts with offline downloads, CarPlay, Apple Watch, and Siri—no login, no library card, no ads.',
 		href: '/aura',
 		appStoreUrl: 'https://apps.apple.com/app/aura-audiobooks-podcasts/id6823766817',
-		iconUrl: '/images/projects/aura-icon.png',
+		icon: auraIcon,
 		badge: 'iOS & watchOS • Live',
 		accentClass: 'bg-amber-50 border-amber-200/80 text-amber-900',
 	},
@@ -165,7 +180,7 @@ export const freeAppsData: FreeAppInfo[] = [
 			'100% free baby tracker & first foods guide. Log nursing, bottles, naps, diapers, and 66 starter foods in one tap—no login or ads.',
 		href: '/tend',
 		appStoreUrl: 'https://apps.apple.com/app/tend-baby-tracker/id6834921444',
-		iconUrl: '/tend/app-icon.png',
+		icon: tendAppIcon,
 		badge: 'iOS 18+ • Live',
 		accentClass: 'bg-emerald-50 border-emerald-200/80 text-emerald-900',
 	},
@@ -175,7 +190,7 @@ export const freeAppsData: FreeAppInfo[] = [
 		description:
 			'Learn Swift, Python & algorithms through playable dungeon quests and live visualizers—100% free, offline, no login or ads.',
 		href: '/algoquest',
-		iconUrl: '/algoquest/app-icon.png',
+		icon: algoquestAppIcon,
 		badge: 'iOS • Free & Offline',
 		accentClass: 'bg-teal-50 border-teal-200/80 text-teal-900',
 	},
@@ -362,7 +377,7 @@ export const projectsData: Project[] = [
 		appStoreUrl: 'https://apps.apple.com/app/tend-baby-tracker/id6834921444',
 		description:
 			'Native iOS 18+ baby tracker and first-foods log for nursing, bottles, naps, diapers, and 66 starter foods—featuring interactive Lock Screen Live Activities, Siri Shortcuts, and 1-tap iMessage iCloud partner sync with zero logins or ads.',
-		imageUrl: '/tend/banner.png',
+		image: tendBanner,
 		imageFit: 'contain',
 		imageBg: '#0D211A',
 		tags: [
@@ -391,7 +406,7 @@ export const projectsData: Project[] = [
 		githubUrl: 'https://github.com/jeffreyehogg/aura',
 		description:
 			'Native iOS and watchOS listening app for public-domain audiobooks and podcasts, featuring one-tap offline downloads with auto-cleanup, CarPlay, Siri & WidgetKit integrations, and SwiftData persistence with zero logins or ads.',
-		imageUrl: '/images/projects/aura.png',
+		image: auraImg,
 		tags: [
 			'Swift 6',
 			'SwiftUI',
@@ -416,7 +431,7 @@ export const projectsData: Project[] = [
 		githubUrl: 'https://github.com/jeffreyehogg/algoquest',
 		description:
 			'An interactive, gamified algorithm and programming language learning quest powered by a custom 138KB Rust WebAssembly engine, Pyodide WASM, and TypeScript.',
-		imageUrl: '/images/projects/algoquest.png',
+		image: algoquestImg,
 		tags: [
 			'Rust (WASM)',
 			'Next.js 16',
@@ -443,7 +458,7 @@ export const projectsData: Project[] = [
 		githubUrl: 'https://github.com/jeffreyehogg/ios-ship-kit',
 		description:
 			'AI-agent-native template, App Review preflight linter, automated 9:41 screenshot framer, and zero-dependency App Store Connect API toolkit for shipping SwiftUI apps with XcodeGen & Xcode Cloud.',
-		imageUrl: '/images/projects/ios-ship-kit.png',
+		image: iosShipKitImg,
 		tags: ['Swift 6', 'XcodeGen', 'Xcode Cloud', 'App Store Connect API', 'Python', 'AI Agents'],
 		metrics: 'Zero Dependencies • Preflight Linter • Automated Screenshots & ASC API',
 		highlights: [
@@ -460,7 +475,7 @@ export const projectsData: Project[] = [
 		githubUrl: 'https://github.com/jeffreyehogg/autodba',
 		description:
 			'Zero-DB-connection SQL optimizer, async incident triage engine, and MCP server (uvx autodba-mcp). Rewrites slow queries, generates non-blocking index DDL, and triages DB telemetry without database credentials.',
-		imageUrl: '/images/projects/autodba.png',
+		image: autodbaImg,
 		tags: ['MCP Server', 'Python', 'FastAPI', 'sqlglot', 'Next.js', 'PostgreSQL'],
 		metrics: 'MCP Server • Async Incident Triage • Zero DB Connection',
 		highlights: [
@@ -477,7 +492,7 @@ export const projectsData: Project[] = [
 		githubUrl: 'https://github.com/jeffreyehogg/texas-tint',
 		description:
 			'Commercial and residential window film platform for a Houston-area business, featuring an interactive quote estimator and service catalog.',
-		imageUrl: '/images/projects/texas-tint.png',
+		image: texasTintImg,
 		tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
 		metrics: 'Production Client Platform • Interactive Quote Estimator • Local SEO',
 		highlights: [
@@ -493,7 +508,7 @@ export const projectsData: Project[] = [
 		href: 'https://vision-texas.com/',
 		description:
 			'Corporate website for a commercial security and audio-visual provider, designed for fast load times and clean presentation across all devices.',
-		imageUrl: '/images/projects/vision.png',
+		image: visionImg,
 		tags: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion'],
 		metrics: 'Enterprise Security & AV • Sub-Second Page Loads • Lead Routing',
 		highlights: [
@@ -511,13 +526,13 @@ export const projectsData: Project[] = [
 		githubUrl: 'https://github.com/jeffreyehogg/portfolio',
 		description:
 			'Static-first engineering portfolio built with Astro 5, TypeScript, and Tailwind CSS v4 on Cloudflare Workers—shipping zero client framework runtime with Turnstile-protected edge API routes.',
-		imageUrl: '/images/projects/portfolio.png',
+		image: portfolioImg,
 		tags: ['Astro 5', 'Cloudflare Workers', 'TypeScript', 'Tailwind CSS v4', 'Turnstile'],
 		metrics: '0 KB Client Framework • Cloudflare Workers • Turnstile & Resend',
 		highlights: [
 			'Prerenders all portfolio, app showcase, privacy, and SEO routes as static HTML served from Cloudflare Workers Static Assets.',
 			'Implements native HTML `<dialog>` modals, URL-synced project filtering, and a `⌘K` command palette in lightweight vanilla TypeScript with zero React runtime overhead.',
-			'Secures `POST /api/contact` on Cloudflare Workers with explicit Cloudflare Turnstile `siteverify`, Zod validation, and Resend transactional email.',
+			'Secures `POST /api/contact` in a standalone ~2 KB gzip Cloudflare Worker with explicit Cloudflare Turnstile `siteverify`, strict TypeScript validation, and Resend REST delivery.',
 		],
 		featured: false,
 	},
@@ -527,7 +542,7 @@ export const projectsData: Project[] = [
 		href: 'https://www.webex.com/control-hub.html',
 		description:
 			'Enterprise management portal for IT administrators to manage users, devices, and calling services across Cisco’s Webex ecosystem.',
-		imageUrl: '/images/projects/controlhub.png',
+		image: controlhubImg,
 		tags: ['Angular', 'TypeScript', 'Cypress', 'Jenkins', 'Enterprise'],
 		metrics: 'Global Enterprise Scale • Webex Calling Admin • E2E Cypress Suites',
 		highlights: [
@@ -599,7 +614,7 @@ export const trustedCompaniesData: CompanyLogo[] = [
 	{
 		name: 'Cisco',
 		organization: 'Cisco',
-		imageUrl: '/images/logos/cisco.webp',
+		imageUrl: ciscoLogo,
 		width: 140,
 		height: 60,
 		role: 'Software Engineer',

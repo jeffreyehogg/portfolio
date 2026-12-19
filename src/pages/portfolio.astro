@@ -51,6 +51,7 @@ const spotlightProject = projectsData[0]
 							<button
 								type='button'
 								role='tab'
+								aria-controls='project-grid'
 								data-category-btn={cat.id}
 								aria-selected={cat.id === 'all' ? 'true' : 'false'}
 								class:list={[
@@ -114,7 +115,11 @@ const spotlightProject = projectsData[0]
 			</div>
 
 			<!-- Results Meta -->
-			<div id='project-results-meta' class='hidden items-center justify-between mb-6 text-xs text-ink-muted px-1'>
+			<div
+				id='project-results-meta'
+				aria-live='polite'
+				class='hidden items-center justify-between mb-6 text-xs text-ink-muted px-1'
+			>
 				<span>
 					Showing <strong id='project-results-count' class='text-ink font-mono'>{projectsData.length}</strong> of{' '}
 					<span class='font-mono'>{projectsData.length}</span> projects
@@ -128,32 +133,36 @@ const spotlightProject = projectsData[0]
 				</button>
 			</div>
 
-			<!-- Spotlight (shown when category=all and no search query) -->
-			<div id='project-spotlight-wrapper' class='mb-7'>
-				{
-					spotlightProject && (
+			<!-- Spotlight (first project, rendered once — participates in filtering) -->
+			{
+				spotlightProject && (
+					<div
+						id='project-spotlight-wrapper'
+						data-project-card
+						data-category={spotlightProject.category ?? 'apps'}
+						data-search={`${spotlightProject.title} ${spotlightProject.description} ${spotlightProject.tags.join(' ')}`.toLowerCase()}
+						class='mb-7'
+					>
 						<ProjectCard
 							project={spotlightProject}
 							modalId='portfolio-spotlight-modal'
 							variant='spotlight'
 							priorityImage
 						/>
-					)
-				}
-			</div>
+					</div>
+				)
+			}
 
 			<!-- Project Grid -->
 			<div id='project-grid' class='grid gap-6 md:grid-cols-2 lg:grid-cols-3'>
 				{
-					projectsData.map((project, idx) => (
+					projectsData.slice(1).map((project, idx) => (
 						<div
 							data-project-card
-							data-is-first={idx === 0 ? 'true' : 'false'}
 							data-category={project.category ?? 'apps'}
 							data-search={`${project.title} ${project.description} ${project.tags.join(' ')}`.toLowerCase()}
-							class={idx === 0 ? 'hidden' : undefined}
 						>
-							<ProjectCard project={project} modalId={`portfolio-modal-${idx}`} />
+							<ProjectCard project={project} modalId={`portfolio-modal-${idx + 1}`} />
 						</div>
 					))
 				}
@@ -197,7 +206,6 @@ const spotlightProject = projectsData[0]
 	const clearBtn = document.getElementById('project-search-clear')
 	const resultsMeta = document.getElementById('project-results-meta')
 	const resultsCount = document.getElementById('project-results-count')
-	const spotlightWrapper = document.getElementById('project-spotlight-wrapper')
 	const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'))
 	const emptyState = document.getElementById('project-empty-state')
 	const resetBtns = document.querySelectorAll('[data-reset-filters]')
@@ -215,11 +223,11 @@ const spotlightProject = projectsData[0]
 
 	const render = () => {
 		const q = searchQuery.trim().toLowerCase()
-		const showSpotlight = activeCategory === 'all' && !q
 
 		categoryBtns.forEach((btn) => {
 			const isActive = btn.dataset.categoryBtn === activeCategory
 			btn.setAttribute('aria-selected', String(isActive))
+			btn.tabIndex = isActive ? 0 : -1
 			btn.classList.toggle('bg-[var(--primary-btn-bg)]', isActive)
 			btn.classList.toggle('text-[var(--primary-btn-text)]', isActive)
 			btn.classList.toggle('shadow-sm', isActive)
@@ -238,7 +246,6 @@ const spotlightProject = projectsData[0]
 		})
 
 		clearBtn?.classList.toggle('hidden', !searchQuery)
-		spotlightWrapper?.classList.toggle('hidden', !showSpotlight)
 
 		let visibleCount = 0
 		cards.forEach((card) => {
@@ -246,9 +253,7 @@ const spotlightProject = projectsData[0]
 			const matchesQ = !q || (card.dataset.search ?? '').includes(q)
 			const matches = matchesCat && matchesQ
 			if (matches) visibleCount++
-
-			const hideInGrid = !matches || (showSpotlight && card.dataset.isFirst === 'true')
-			card.classList.toggle('hidden', hideInGrid)
+			card.classList.toggle('hidden', !matches)
 		})
 
 		if (resultsMeta && resultsCount) {
@@ -262,10 +267,18 @@ const spotlightProject = projectsData[0]
 		syncUrl()
 	}
 
-	categoryBtns.forEach((btn) => {
+	categoryBtns.forEach((btn, i) => {
 		btn.addEventListener('click', () => {
 			activeCategory = btn.dataset.categoryBtn ?? 'all'
 			render()
+		})
+		btn.addEventListener('keydown', (e) => {
+			if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+			e.preventDefault()
+			const next = categoryBtns[(i + (e.key === 'ArrowRight' ? 1 : -1) + categoryBtns.length) % categoryBtns.length]
+			activeCategory = next.dataset.categoryBtn ?? 'all'
+			render()
+			next.focus()
 		})
 	})
 

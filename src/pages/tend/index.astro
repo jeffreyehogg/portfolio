@@ -1,4 +1,12 @@
 ---
+import { Image } from 'astro:assets'
+import tendShot01 from '../../assets/tend/01_today.png'
+import tendShot02 from '../../assets/tend/02_first_foods.png'
+import tendShot03 from '../../assets/tend/03_live_timer.png'
+import tendShot04 from '../../assets/tend/04_prep_guide.png'
+import tendShot05 from '../../assets/tend/05_baby_vitals.png'
+import tendAppIcon from '../../assets/tend/app-icon.png'
+import tendBanner from '../../assets/tend/banner.png'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 
 const features = [
@@ -29,11 +37,11 @@ const features = [
 ] as const
 
 const screenshots = [
-	{ src: '/tend/01_today.png', title: 'Today Overview', caption: 'Last feed, wake window & 24h diaper counts' },
-	{ src: '/tend/02_first_foods.png', title: 'First Foods & Allergens', caption: '66 starter foods & Big 9 allergen tracking' },
-	{ src: '/tend/03_live_timer.png', title: 'Live Nursing Timer', caption: 'Persistent timers across screen locks' },
-	{ src: '/tend/04_prep_guide.png', title: 'Age-Matched Prep Guide', caption: '6m, 9m & 12m+ prep tips + reaction flags' },
-	{ src: '/tend/05_baby_vitals.png', title: 'Baby, Vitals & Sharing', caption: 'Private iCloud, Partner Handoff & vitals' },
+	{ src: tendShot01, title: 'Today Overview', caption: 'Last feed, wake window & 24h diaper counts' },
+	{ src: tendShot02, title: 'First Foods & Allergens', caption: '66 starter foods & Big 9 allergen tracking' },
+	{ src: tendShot03, title: 'Live Nursing Timer', caption: 'Persistent timers across screen locks' },
+	{ src: tendShot04, title: 'Age-Matched Prep Guide', caption: '6m, 9m & 12m+ prep tips + reaction flags' },
+	{ src: tendShot05, title: 'Baby, Vitals & Sharing', caption: 'Private iCloud, Partner Handoff & vitals' },
 ] as const
 
 const faqs = [
@@ -64,7 +72,8 @@ const faqs = [
 	title='Tend — Baby Tracker & First Foods'
 	description='100% free baby tracker & first foods guide. Log nursing, bottles, naps, diapers, and 66 starter foods in one tap—no login, no subscriptions, no ads.'
 	canonicalPath='/tend'
-	ogImage='/tend/banner.png'
+	ogImage='/og/tend.jpg'
+	loadSerif
 >
 	<div class='min-h-screen bg-[#FAF7F2] text-[#1F2421] relative overflow-hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8'>
 		<div
@@ -84,13 +93,15 @@ const faqs = [
 							aria-hidden='true'
 							class='absolute -inset-2.5 rounded-[28px] bg-gradient-to-br from-[#6BA885]/30 to-[#DE826E]/30 blur-xl'
 						/>
-						<img
-							src='/tend/app-icon.png'
+						<Image
+							src={tendAppIcon}
 							alt='Tend app icon'
-							width='88'
-							height='88'
+							width={176}
+							height={176}
+							format='webp'
+							quality={85}
 							loading='eager'
-							class='relative rounded-[22px] border border-[#E6DFD3] shadow-xl shadow-[#1F2421]/10'
+							class='relative w-[88px] h-[88px] rounded-[22px] border border-[#E6DFD3] shadow-xl shadow-[#1F2421]/10'
 						/>
 					</div>
 				</div>
@@ -148,10 +159,15 @@ const faqs = [
 			</header>
 
 			<div class='relative aspect-[2400/1254] w-full rounded-2xl overflow-hidden border border-[#E6DFD3] shadow-xl shadow-[#1F2421]/10 mb-14 bg-[#0D211A]'>
-				<img
-					src='/tend/banner.png'
+				<Image
+					src={tendBanner}
 					alt='Tend — 100% Free. Calm Baby Care. Feeds, naps, diapers & 66 starter foods on iOS'
+					widths={[640, 1024, 1440]}
+					sizes='(min-width: 1024px) 1024px, 100vw'
+					format='webp'
+					quality={82}
 					loading='eager'
+					fetchpriority='high'
 					class='w-full h-full object-cover'
 				/>
 			</div>
@@ -201,11 +217,12 @@ const faqs = [
 						screenshots.map((shot) => (
 							<figure class='group rounded-2xl bg-white/85 border border-[#E6DFD3] p-2.5 shadow-sm hover:border-[#6BA885]/50 transition-colors'>
 								<div class='overflow-hidden rounded-[16px] border border-[#E6DFD3] bg-[#141717]'>
-									<img
+									<Image
 										src={shot.src}
 										alt={`Tend ${shot.title} screen — ${shot.caption}`}
-										width='1320'
-										height='2868'
+										width={440}
+										format='webp'
+										quality={80}
 										loading='lazy'
 										class='w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300'
 									/>

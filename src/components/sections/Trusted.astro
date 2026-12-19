@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import { trustedCompaniesData } from '../../lib/data'
 ---
 
@@ -44,14 +45,26 @@ import { trustedCompaniesData } from '../../lib/data'
 								<div class='h-9 flex items-center'>
 									{company.organization && company.imageUrl ? (
 										<div class='inline-flex items-center rounded-lg bg-white px-2.5 py-1 border border-line'>
-											<img
-												width={company.width ?? 140}
-												height={company.height ?? 60}
-												src={company.imageUrl}
-												alt={company.name}
-												loading='lazy'
-												class='h-7 sm:h-8 w-auto object-contain'
-											/>
+											{typeof company.imageUrl === 'string' ? (
+												<img
+													width={company.width ?? 140}
+													height={company.height ?? 60}
+													src={company.imageUrl}
+													alt={company.name}
+													loading='lazy'
+													class='h-7 sm:h-8 w-auto object-contain'
+												/>
+											) : (
+												<Image
+													src={company.imageUrl}
+													width={160}
+													format='webp'
+													quality={85}
+													alt={company.name}
+													loading='lazy'
+													class='h-7 sm:h-8 w-auto object-contain'
+												/>
+											)}
 										</div>
 									) : (
 										<span class='text-ink font-semibold text-sm'>Independent / Freelance</span>

@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets'
+import headshotImg from '../assets/headshots/me.jpg'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import {
 	broadcastData,
@@ -31,12 +33,14 @@ const coreCapabilities = [
 				<!-- Left Column: Sticky Profile & Bio -->
 				<div class='lg:col-span-5 space-y-8 lg:sticky lg:top-28 self-start'>
 					<div class='relative w-44 h-44 sm:w-52 sm:h-52 mx-auto lg:mx-0 animate-fade-up'>
-						<img
+						<Image
 							class='w-full h-full rounded-2xl shadow-md object-cover border border-line'
-							src='/images/headshots/me.jpg'
+							src={headshotImg}
 							alt='Jeff Hogg headshot'
-							width='208'
-							height='208'
+							width={416}
+							height={416}
+							format='webp'
+							quality={82}
 							loading='eager'
 							fetchpriority='high'
 						/>

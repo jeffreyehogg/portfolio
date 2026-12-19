@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import type { Project } from '../../lib/data'
 
 interface Props {
@@ -33,9 +34,13 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 					rel='noopener noreferrer'
 					class='block w-full h-full'
 				>
-					<img
-						src={project.imageUrl}
+					<Image
+						src={project.image}
 						alt={project.title}
+						widths={[480, 800, 1200]}
+						sizes='(min-width: 1024px) 50vw, 100vw'
+						format='webp'
+						quality={80}
 						loading={priorityImage ? 'eager' : 'lazy'}
 						fetchpriority={priorityImage ? 'high' : undefined}
 						class:list={[
@@ -111,7 +116,8 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 					{hasHighlights && (
 						<button
 							type='button'
-							data-open-modal={modalId}
+							commandfor={modalId}
+							command='show-modal'
 							class='inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-ink-secondary hover:text-ink bg-canvas hover:bg-muted border border-line transition-colors cursor-pointer active:scale-[0.98]'
 							aria-label={`Inspect system architecture for ${project.title}`}
 						>
@@ -166,9 +172,13 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 					rel='noopener noreferrer'
 					class='block w-full h-full'
 				>
-					<img
-						src={project.imageUrl}
+					<Image
+						src={project.image}
 						alt={project.title}
+						widths={[400, 720]}
+						sizes='(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
+						format='webp'
+						quality={80}
 						loading={priorityImage ? 'eager' : 'lazy'}
 						fetchpriority={priorityImage ? 'high' : undefined}
 						class:list={[
@@ -282,7 +292,8 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 						{remainingCount > 0 && hasHighlights && (
 							<button
 								type='button'
-								data-open-modal={modalId}
+								commandfor={modalId}
+							command='show-modal'
 								class='text-[11px] font-mono text-ink-muted hover:text-accent bg-canvas border border-line px-2.5 py-0.5 rounded-full transition-colors cursor-pointer'
 							>
 								+{remainingCount}
@@ -293,7 +304,8 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 					{hasHighlights && (
 						<button
 							type='button'
-							data-open-modal={modalId}
+							commandfor={modalId}
+							command='show-modal'
 							class='w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-ink-secondary hover:text-ink bg-canvas hover:bg-muted border border-line transition-colors cursor-pointer active:scale-[0.98]'
 							aria-label={`Inspect system architecture for ${project.title}`}
 						>
@@ -325,12 +337,21 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 		<dialog
 			id={modalId}
 			data-project-modal
+			closedby='any'
 			aria-labelledby={`${modalId}-title`}
 			class='m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl bg-surface text-ink border border-line-strong shadow-2xl p-0 overflow-hidden'
 		>
 			<div class='flex flex-col max-h-[calc(100dvh-2rem)]'>
 				<div class='relative aspect-[16/8] w-full shrink-0 bg-muted border-b border-line overflow-hidden'>
-					<img src={project.imageUrl} alt={project.title} loading='lazy' class='w-full h-full object-cover' />
+					<Image
+						src={project.image}
+						alt={project.title}
+						width={800}
+						format='webp'
+						quality={80}
+						loading='lazy'
+						class='w-full h-full object-cover'
+					/>
 					<div class='absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent' />
 
 					<div class='absolute top-3.5 inset-x-4 flex items-center justify-between z-10'>
@@ -339,7 +360,8 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 						</span>
 						<button
 							type='button'
-							data-close-modal
+							commandfor={modalId}
+							command='close'
 							class='p-2 rounded-full bg-surface/90 text-ink-secondary hover:text-ink hover:bg-surface border border-line shadow-sm transition-colors cursor-pointer active:scale-[0.96]'
 							aria-label='Close modal'
 						>
@@ -444,26 +466,31 @@ const ctaLabel = project.appStoreUrl ? 'View on App Store' : 'Visit live project
 	if (!(window as Window & { __projectModalsBound?: boolean }).__projectModalsBound) {
 		;(window as Window & { __projectModalsBound?: boolean }).__projectModalsBound = true
 
-		document.addEventListener('click', (e) => {
-			const target = e.target as HTMLElement | null
-			const openTrigger = target?.closest<HTMLElement>('[data-open-modal]')
-			if (openTrigger) {
-				const id = openTrigger.dataset.openModal
-				const modal = id ? (document.getElementById(id) as HTMLDialogElement | null) : null
-				if (modal && !modal.open) modal.showModal()
-				return
-			}
+		const needsInvoker = !('commandForElement' in HTMLButtonElement.prototype)
+		const needsClosedBy = !('closedBy' in HTMLDialogElement.prototype)
 
-			const closeTrigger = target?.closest<HTMLElement>('[data-close-modal]')
-			if (closeTrigger) {
-				const modal = closeTrigger.closest<HTMLDialogElement>('dialog[data-project-modal]')
-				modal?.close()
-				return
-			}
-
-			if (target instanceof HTMLDialogElement && target.hasAttribute('data-project-modal')) {
-				target.close()
-			}
-		})
+		if (needsInvoker || needsClosedBy) {
+			document.addEventListener('click', (e) => {
+				const target = e.target as HTMLElement | null
+				if (needsInvoker) {
+					const btn = target?.closest<HTMLButtonElement>('button[commandfor]')
+					if (btn) {
+						const modal = document.getElementById(btn.getAttribute('commandfor') ?? '')
+						if (modal instanceof HTMLDialogElement) {
+							const cmd = btn.getAttribute('command')
+							if (cmd === 'show-modal' && !modal.open) modal.showModal()
+							else if (cmd === 'close' && modal.open) modal.close()
+						}
+						return
+					}
+				}
+				if (needsClosedBy && target instanceof HTMLDialogElement && target.hasAttribute('data-project-modal')) {
+					const r = target.getBoundingClientRect()
+					if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+						target.close()
+					}
+				}
+			})
+		}
 	}
 </script>

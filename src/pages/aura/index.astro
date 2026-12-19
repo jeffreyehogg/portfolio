@@ -1,15 +1,23 @@
 ---
+import { Image } from 'astro:assets'
+import auraIcon from '../../assets/projects/aura-icon.png'
+import auraBanner from '../../assets/projects/aura.png'
+import auraDetail from '../../assets/projects/aura/detail.png'
+import auraDiscover from '../../assets/projects/aura/discover.png'
+import auraLibrary from '../../assets/projects/aura/library.png'
+import auraNowPlaying from '../../assets/projects/aura/now-playing.png'
+import auraSearch from '../../assets/projects/aura/search.png'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import BackgroundBlobs from '../../components/ui/BackgroundBlobs.astro'
 
 const currentYear = new Date().getFullYear()
 
 const screenshots = [
-	{ src: '/images/projects/aura/discover.png', title: 'Discover', caption: 'Press Play. Nothing in the Way.' },
-	{ src: '/images/projects/aura/detail.png', title: 'Book & Podcast Detail', caption: 'One-tap offline downloads & quiet episode alerts' },
-	{ src: '/images/projects/aura/now-playing.png', title: 'Now Playing', caption: 'Smart Rewind, 0.75x–2x speed & sleep timer' },
-	{ src: '/images/projects/aura/library.png', title: 'Library', caption: 'Continue Listening, saved shows & bookmarks' },
-	{ src: '/images/projects/aura/search.png', title: 'Search', caption: 'Classic literature & open podcast discovery' },
+	{ src: auraDiscover, title: 'Discover', caption: 'Press Play. Nothing in the Way.' },
+	{ src: auraDetail, title: 'Book & Podcast Detail', caption: 'One-tap offline downloads & quiet episode alerts' },
+	{ src: auraNowPlaying, title: 'Now Playing', caption: 'Smart Rewind, 0.75x–2x speed & sleep timer' },
+	{ src: auraLibrary, title: 'Library', caption: 'Continue Listening, saved shows & bookmarks' },
+	{ src: auraSearch, title: 'Search', caption: 'Classic literature & open podcast discovery' },
 ] as const
 
 const features = [
@@ -50,7 +58,8 @@ const features = [
 	title='Aura — Audiobooks & Podcasts'
 	description='100% free audiobooks and podcasts—instantly playable. No account, no library card, no waitlists, and no ads. Built natively for iOS, CarPlay, and Apple Watch.'
 	canonicalPath='/aura'
-	ogImage='/images/projects/aura.png'
+	ogImage='/og/aura.jpg'
+	loadSerif
 >
 	<div class='min-h-screen bg-slate-950 relative overflow-hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8'>
 		<div class='absolute inset-0 pointer-events-none opacity-20'>
@@ -62,13 +71,15 @@ const features = [
 				<div class='flex justify-center mb-5'>
 					<div class='relative'>
 						<div class='absolute -inset-2 rounded-3xl bg-amber-500/25 blur-xl pointer-events-none' />
-						<img
-							src='/images/projects/aura-icon.png'
+						<Image
+							src={auraIcon}
 							alt='Aura app icon'
-							width='84'
-							height='84'
+							width={168}
+							height={168}
+							format='webp'
+							quality={85}
 							loading='eager'
-							class='relative rounded-[20px] border border-amber-400/30 shadow-2xl shadow-amber-950/60'
+							class='relative w-[84px] h-[84px] rounded-[20px] border border-amber-400/30 shadow-2xl shadow-amber-950/60'
 						/>
 					</div>
 				</div>
@@ -121,10 +132,15 @@ const features = [
 			</div>
 
 			<div class='relative aspect-[2400/1254] w-full rounded-2xl overflow-hidden border border-amber-500/20 shadow-2xl shadow-black/60 mb-14 bg-slate-950'>
-				<img
-					src='/images/projects/aura.png'
+				<Image
+					src={auraBanner}
 					alt='Aura — 100% Free. Just Press Play. Classic audiobooks and top podcasts on iOS'
+					widths={[640, 1024, 1440]}
+					sizes='(min-width: 1024px) 1024px, 100vw'
+					format='webp'
+					quality={82}
 					loading='eager'
+					fetchpriority='high'
 					class='w-full h-full object-cover'
 				/>
 			</div>
@@ -142,11 +158,12 @@ const features = [
 						screenshots.map((shot) => (
 							<figure class='group rounded-2xl bg-slate-900/60 border border-white/[0.08] hover:border-amber-500/35 p-2.5 transition-colors'>
 								<div class='overflow-hidden rounded-[18px] border border-white/[0.08] bg-black'>
-									<img
+									<Image
 										src={shot.src}
 										alt={`Aura ${shot.title} screen — ${shot.caption}`}
-										width='1320'
-										height='2868'
+										width={440}
+										format='webp'
+										quality={80}
 										loading='lazy'
 										class='w-full h-auto block group-hover:scale-[1.02] transition-transform duration-300'
 									/>
@@ -178,7 +195,7 @@ const features = [
 				</div>
 			</section>
 
-			<div class='border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4'>
+			<div class='border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4'>
 				<p>© {currentYear} Jeff Hogg. All rights reserved.</p>
 				<div class='flex gap-6'>
 					<a href='/aura/privacy' class='hover:text-amber-300 transition-colors'>Privacy Policy</a>

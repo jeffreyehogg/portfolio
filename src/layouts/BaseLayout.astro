@@ -11,6 +11,7 @@ interface Props {
 	description?: string
 	canonicalPath?: string
 	ogImage?: string
+	loadSerif?: boolean
 }
 
 const {
@@ -18,7 +19,12 @@ const {
 	description = 'Software Engineer building full-stack web applications (TypeScript, Angular, React, Next.js), native Swift iOS apps, REST APIs, and SQL-backed services.',
 	canonicalPath = Astro.url.pathname,
 	ogImage = '/images/headshots/me.jpg',
+	loadSerif = false,
 } = Astro.props
+
+const fontsHref = loadSerif
+	? 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
+	: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
 
 const siteOrigin = 'https://www.jeffhogg.com'
 const pageTitle = title ? `${title} | Jeff Hogg` : 'Jeff Hogg | Software Engineer'
@@ -60,10 +66,7 @@ const isProd = import.meta.env.PROD
 
 		<link rel='preconnect' href='https://fonts.googleapis.com' />
 		<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
-		<link
-			href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'
-			rel='stylesheet'
-		/>
+		<link href={fontsHref} rel='stylesheet' />
 
 		<StructuredData />
 		<slot name='head' />

@@ -49,5 +49,11 @@ jobs:
       - name: Run Typecheck
         run: pnpm run typecheck
 
-      - name: Run Build (Astro + Cloudflare Workers)
+      - name: Run Build (Astro Static)
         run: pnpm run build
+
+      - name: Run Black-Box Tests
+        run: pnpm run test
+
+      - name: Verify Cloudflare Worker Bundle
+        run: pnpm exec wrangler deploy --dry-run

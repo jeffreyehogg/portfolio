@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets'
+import headshotImg from '../../assets/headshots/me.jpg'
 import { githubUrl, linkedInUrl } from '../../lib/data'
 import CommandPalette from '../ui/CommandPalette.astro'
 
@@ -27,11 +29,13 @@ const isCurrentRoute = (href: string) =>
 					class='flex items-center gap-2.5 text-ink hover:text-accent transition-colors group rounded-full pr-2'
 				>
 					<div class='h-8 w-8 overflow-hidden rounded-full border border-line group-hover:border-line-strong transition-colors shrink-0'>
-						<img
-							src='/images/headshots/me.jpg'
+						<Image
+							src={headshotImg}
 							alt='Jeff Hogg'
-							width='32'
-							height='32'
+							width={64}
+							height={64}
+							format='webp'
+							quality={80}
 							loading='eager'
 							class='h-full w-full object-cover'
 						/>
@@ -136,7 +140,7 @@ const isCurrentRoute = (href: string) =>
 							aria-controls='mobile-menu-panel'
 							class='inline-flex items-center justify-center p-2 rounded-full text-ink-secondary hover:text-ink hover:bg-muted transition-colors cursor-pointer'
 						>
-							<span class='sr-only'>Open main menu</span>
+							<span id='mobile-menu-label' class='sr-only'>Open main menu</span>
 							<svg
 								id='mobile-icon-open'
 								class='block h-5 w-5'
@@ -219,35 +223,29 @@ const isCurrentRoute = (href: string) =>
 <script>
 	const shell = document.getElementById('navbar-shell')
 	const toggle = document.getElementById('mobile-menu-toggle')
+	const label = document.getElementById('mobile-menu-label')
 	const panel = document.getElementById('mobile-menu-panel')
 	const iconOpen = document.getElementById('mobile-icon-open')
 	const iconClose = document.getElementById('mobile-icon-close')
 
 	let menuOpen = false
 
-	const updateShell = () => {
-		if (!shell) return
-		const scrolled = window.scrollY > 24 || menuOpen
-		shell.classList.toggle('bg-[var(--nav-bg-scrolled)]', scrolled)
-		shell.classList.toggle('backdrop-blur-xl', scrolled)
-		shell.classList.toggle('border-line-strong', scrolled)
-		shell.classList.toggle('shadow-sm', scrolled)
-		shell.classList.toggle('bg-[var(--nav-bg)]', !scrolled)
-		shell.classList.toggle('backdrop-blur-md', !scrolled)
-		shell.classList.toggle('border-line', !scrolled)
-		shell.classList.toggle('rounded-2xl', menuOpen)
-		shell.classList.toggle('rounded-full', !menuOpen)
+	const setMenu = (open: boolean) => {
+		menuOpen = open
+		toggle?.setAttribute('aria-expanded', String(open))
+		if (label) label.textContent = open ? 'Close main menu' : 'Open main menu'
+		panel?.classList.toggle('hidden', !open)
+		iconOpen?.classList.toggle('hidden', open)
+		iconClose?.classList.toggle('hidden', !open)
+		shell?.classList.toggle('rounded-2xl', open)
+		shell?.classList.toggle('rounded-full', !open)
 	}
 
-	window.addEventListener('scroll', updateShell, { passive: true })
-	updateShell()
-
-	toggle?.addEventListener('click', () => {
-		menuOpen = !menuOpen
-		toggle.setAttribute('aria-expanded', String(menuOpen))
-		panel?.classList.toggle('hidden', !menuOpen)
-		iconOpen?.classList.toggle('hidden', menuOpen)
-		iconClose?.classList.toggle('hidden', !menuOpen)
-		updateShell()
+	toggle?.addEventListener('click', () => setMenu(!menuOpen))
+	document.addEventListener('keydown', (e) => {
+		if (e.key === 'Escape' && menuOpen) {
+			setMenu(false)
+			toggle?.focus()
+		}
 	})
 </script>

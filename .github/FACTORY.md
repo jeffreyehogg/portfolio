@@ -20,7 +20,7 @@ limits:
   max_ci_heals: 2
   max_steps: 20
   max_review_followups: 5
-  max_daily_runs: 10
+  max_daily_runs: 15
 smoke:
   - "/"
   - "/contact"

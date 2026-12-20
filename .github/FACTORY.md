@@ -6,6 +6,10 @@ autonomy:
   pr_review_followup: tier0
   dependabot_patch: tier1
   ready_pr_merge: tier2
+sandbox:
+  provider: github_actions
+  workflow: factory-sandbox.yml
+  max_iterations: 3
 commands:
   install: "pnpm install --frozen-lockfile"
   typecheck: "pnpm typecheck"
@@ -14,7 +18,7 @@ commands:
 limits:
   max_files: 6
   max_ci_heals: 2
-  max_steps: 14
+  max_steps: 20
   max_review_followups: 5
 protected_paths:
   - ".github/workflows/**"

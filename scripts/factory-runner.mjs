@@ -31,7 +31,10 @@ const COMMENT_ID = env.COMMENT_ID ? Number(env.COMMENT_ID) : null;
 const CALLBACK_URL = (env.CALLBACK_URL ?? "https://factory.jeffhogg.com/webhooks/factory").trim();
 const CALLBACK_SECRET = (env.FACTORY_WEBHOOK_SECRET || env.GITHUB_WEBHOOK_SECRET || "").trim();
 const PRIMARY_MODEL = (env.GEMINI_FIX_MODEL || "gemini-4-hydrogen").trim();
-const FALLBACK_MODEL = (env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash").trim();
+const FALLBACK_MODELS = (env.GEMINI_FALLBACK_MODELS || env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash,gemini-3.5-flash-lite")
+  .split(",")
+  .map((m) => m.trim())
+  .filter(Boolean);
 
 const BLOCKED_PATTERNS = [
   /^\.github\/workflows\//i,
@@ -181,10 +184,9 @@ function parseRetryDelayMs(res, bodyText, attempt) {
 }
 
 async function callGemini(params) {
-  const tryModels =
-    !params.previous_interaction_id && activeModel !== FALLBACK_MODEL
-      ? [activeModel, FALLBACK_MODEL]
-      : [activeModel];
+  const tryModels = !params.previous_interaction_id
+    ? [...new Set([activeModel, ...FALLBACK_MODELS])]
+    : [activeModel];
 
   let lastErr;
   for (const model of tryModels) {
@@ -206,6 +208,11 @@ async function callGemini(params) {
       lastErr = new Error(`Gemini ${res.status} (${model}): ${truncate(txt, 300)}`);
       if (![429, 500, 502, 503].includes(res.status)) throw lastErr;
       if (res.status === 429) {
+        // Daily quota exhaustion ("per day") won't recover in seconds — fall back immediately.
+        if (/per day/i.test(txt)) {
+          console.warn(`Daily quota exhausted on ${model}; falling back immediately.`);
+          break;
+        }
         maxAttempts = 4;
         if (attempt < maxAttempts) {
           const delayMs = parseRetryDelayMs(res, txt, attempt);

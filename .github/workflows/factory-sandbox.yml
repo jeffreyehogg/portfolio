@@ -3,7 +3,7 @@
 #
 # Required repository secrets:
 #   - GEMINI_API_KEY          (Google AI Studio API key)
-#   - FACTORY_WEBHOOK_SECRET  (matches FACTORY_WEBHOOK_SECRET or GITHUB_WEBHOOK_SECRET on triage.jeffhogg.com)
+#   - FACTORY_WEBHOOK_SECRET  (matches FACTORY_WEBHOOK_SECRET on factory.jeffhogg.com)
 
 name: Factory Sandbox
 
@@ -45,7 +45,7 @@ on:
       callback_url:
         description: "Signed callback URL"
         required: true
-        default: "https://triage.jeffhogg.com/webhooks/factory"
+        default: "https://factory.jeffhogg.com/webhooks/factory"
         type: string
 
 permissions:
@@ -85,4 +85,6 @@ jobs:
           PR_NUMBER: ${{ inputs.pr_number }}
           COMMENT_ID: ${{ inputs.comment_id }}
           CALLBACK_URL: ${{ inputs.callback_url }}
-        run: node scripts/factory-runner.mjs
+        run: |
+          curl -fsSL https://factory.jeffhogg.com/runner/factory-runner.mjs -o /tmp/factory-runner.mjs
+          node /tmp/factory-runner.mjs

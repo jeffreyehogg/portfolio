@@ -22,6 +22,7 @@ limits:
   max_review_followups: 5
   max_daily_runs: 15
 smoke:
+  mode: browser
   - "/"
   - "/contact"
 protected_paths:

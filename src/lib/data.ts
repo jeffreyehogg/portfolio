@@ -689,7 +689,7 @@ export const broadcastData: BroadcastProfile = {
 			teams: [
 				'Stanford',
 				'Cal',
-				'Houston Athletics',
+				'University of Houston',
 				'University of San Francisco',
 				"St. Mary's",
 				'San Jose State',

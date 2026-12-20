@@ -28,7 +28,7 @@ const MODE = env.MODE === "followup" ? "followup" : "build";
 const BRANCH_NAME = (env.BRANCH_NAME ?? "").trim();
 const PR_NUMBER = env.PR_NUMBER ? Number(env.PR_NUMBER) : null;
 const COMMENT_ID = env.COMMENT_ID ? Number(env.COMMENT_ID) : null;
-const CALLBACK_URL = (env.CALLBACK_URL ?? "https://triage.jeffhogg.com/webhooks/factory").trim();
+const CALLBACK_URL = (env.CALLBACK_URL ?? "https://factory.jeffhogg.com/webhooks/factory").trim();
 const CALLBACK_SECRET = (env.FACTORY_WEBHOOK_SECRET || env.GITHUB_WEBHOOK_SECRET || "").trim();
 const PRIMARY_MODEL = (env.GEMINI_FIX_MODEL || "gemini-4-hydrogen").trim();
 const FALLBACK_MODEL = (env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite").trim();
@@ -148,7 +148,7 @@ async function ghApi(apiPath, init = {}) {
     headers: {
       Accept: "application/vnd.github+json",
       Authorization: `Bearer ${GITHUB_TOKEN}`,
-      "User-Agent": "gh-triage-agent-sandbox/1.0",
+      "User-Agent": "gh-factory-sandbox/1.0",
       "X-GitHub-Api-Version": "2022-11-28",
       ...(init.body ? { "Content-Type": "application/json" } : {}),
       ...(init.headers ?? {}),
@@ -164,6 +164,21 @@ async function ghApi(apiPath, init = {}) {
 
 let activeModel = PRIMARY_MODEL;
 
+function parseRetryDelayMs(res, bodyText, attempt) {
+  const retryAfter = Number(res.headers.get("retry-after"));
+  if (Number.isFinite(retryAfter) && retryAfter > 0) {
+    return Math.min(Math.max(Math.ceil(retryAfter * 1000) + 1500, 2000), 45_000);
+  }
+  const match = bodyText.match(/retry in (\d+(?:\.\d+)?)s/i);
+  if (match) {
+    const secs = Number(match[1]);
+    if (Number.isFinite(secs) && secs > 0) {
+      return Math.min(Math.max(Math.ceil(secs * 1000) + 1500, 2000), 45_000);
+    }
+  }
+  return Math.min(5000 * attempt, 30_000);
+}
+
 async function callGemini(params) {
   const tryModels =
     !params.previous_interaction_id && activeModel !== FALLBACK_MODEL
@@ -172,7 +187,8 @@ async function callGemini(params) {
 
   let lastErr;
   for (const model of tryModels) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    let maxAttempts = 2;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       const res = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
         method: "POST",
         headers: {
@@ -188,9 +204,20 @@ async function callGemini(params) {
       const txt = await res.text().catch(() => "");
       lastErr = new Error(`Gemini ${res.status} (${model}): ${truncate(txt, 300)}`);
       if (![429, 500, 502, 503].includes(res.status)) throw lastErr;
-      if (attempt === 1) await new Promise((r) => setTimeout(r, 1500));
+      if (res.status === 429) {
+        maxAttempts = 4;
+        if (attempt < maxAttempts) {
+          const delayMs = parseRetryDelayMs(res, txt, attempt);
+          console.warn(`Rate-limited (429) on ${model}; sleeping ${Math.round(delayMs / 1000)}s before retry ${attempt + 1}/${maxAttempts}...`);
+          await new Promise((r) => setTimeout(r, delayMs));
+        }
+      } else if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 1500));
+      }
     }
-    console.warn(`Falling back from ${model} after transient error: ${lastErr.message}`);
+    if (tryModels.length > 1 && model !== tryModels[tryModels.length - 1]) {
+      console.warn(`Falling back from ${model} after transient error: ${lastErr.message}`);
+    }
   }
   throw lastErr;
 }
@@ -540,8 +567,8 @@ async function main() {
     .filter(Boolean)
     .map((l) => l.slice(3).trim());
 
-  execSync('git config user.name "gh-triage-agent[bot]"');
-  execSync('git config user.email "gh-triage-agent[bot]@users.noreply.github.com"');
+  execSync('git config user.name "gh-factory[bot]"');
+  execSync('git config user.email "gh-factory[bot]@users.noreply.github.com"');
   execSync("git add -A");
   const commitRes = spawnSync("git", ["commit", "-m", publishedProposal.commit_message], {
     encoding: "utf8",
@@ -563,7 +590,7 @@ async function main() {
       method: "POST",
       body: JSON.stringify({
         title: publishedProposal.pr_title,
-        body: `${body}\n\n---\n*Verified & drafted by \`gh-triage-agent\` Level 3 sandbox.*`,
+        body: `${body}\n\n---\n*Verified & drafted by \`gh-factory\` Level 3 sandbox.*`,
         head: targetBranch,
         base: defaultBranch,
         draft: true,

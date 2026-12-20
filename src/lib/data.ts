@@ -658,9 +658,9 @@ export const broadcastData: BroadcastProfile = {
 			role: 'Camera Operator',
 		},
 		{
-			event: '2012 World Series Season',
-			detail: 'San Francisco Giants championship run',
-			role: 'Broadcast Production Intern',
+			event: '2012–2020 San Francisco Giants Season',
+			detail: 'San Francisco Giants 2012 & 2014 World Series Championship runs',
+			role: 'Broadcast Production',
 		},
 	],
 	teamsByLeague: [
@@ -670,11 +670,11 @@ export const broadcastData: BroadcastProfile = {
 		},
 		{
 			league: 'MLB',
-			teams: ['Houston Astros', 'San Francisco Giants'],
+			teams: ['Houston Astros', 'San Francisco Giants', 'Oakland Athletics'],
 		},
 		{
 			league: 'NFL',
-			teams: ['Houston Texans', 'San Francisco 49ers'],
+			teams: ['Houston Texans', 'San Francisco 49ers', 'Oakland Raiders'],
 		},
 		{
 			league: 'NHL',
@@ -686,7 +686,16 @@ export const broadcastData: BroadcastProfile = {
 		},
 		{
 			league: 'NCAA',
-			teams: ['Stanford', 'Cal', 'Houston Athletics'],
+			teams: [
+				'Stanford',
+				'Cal',
+				'University of Houston',
+				'University of San Francisco',
+				"St. Mary's",
+				'San Jose State',
+				'Texas A&M',
+				'Sam Houston State',
+			],
 		},
 	],
 	bridgePoints: [

@@ -1,9 +1,9 @@
-# Copy this file to `.github/workflows/factory-sandbox.yml` in any repo
-# and set `sandbox.provider: github_actions` in `.github/FACTORY.md`.
+# Level 3 Software Factory Sandbox for `jeffreyehogg/portfolio`
+# Fetches the canonical runner directly from `https://factory.jeffhogg.com/runner/factory-runner.mjs`
+# and routes all LLM calls centrally through `https://factory.jeffhogg.com/webhooks/factory/llm`.
 #
-# Required repository secrets:
-#   - GEMINI_API_KEY          (Google AI Studio API key)
-#   - FACTORY_WEBHOOK_SECRET  (matches FACTORY_WEBHOOK_SECRET on factory.jeffhogg.com)
+# Required repository secret:
+#   - FACTORY_WEBHOOK_SECRET (matches FACTORY_WEBHOOK_SECRET on factory.jeffhogg.com)
 
 name: Factory Sandbox
 
@@ -15,7 +15,7 @@ on:
         required: true
         type: string
       draft_id:
-        description: "gh-triage-agent draft ID"
+        description: "gh-factory draft ID"
         required: true
         type: string
       issue_number:
@@ -23,22 +23,32 @@ on:
         required: true
         type: string
       mode:
-        description: "build or followup"
+        description: "build, followup, or heal"
         required: true
         default: "build"
         type: string
       branch_name:
-        description: "Existing PR branch (for followup mode)"
+        description: "Existing PR branch (for followup/heal mode)"
         required: false
         default: ""
         type: string
       pr_number:
-        description: "Existing PR number (for followup mode)"
+        description: "Existing PR number (for followup/heal mode)"
         required: false
         default: ""
         type: string
       comment_id:
         description: "Triggering PR comment ID (for followup mode)"
+        required: false
+        default: ""
+        type: string
+      ci_run_id:
+        description: "Failed CI workflow run ID (for heal mode)"
+        required: false
+        default: ""
+        type: string
+      runner_sha256:
+        description: "Expected SHA-256 of hosted factory-runner.mjs"
         required: false
         default: ""
         type: string
@@ -52,6 +62,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: read
 
 jobs:
   sandbox:
@@ -75,7 +86,6 @@ jobs:
       - name: Run Level 3 Factory Sandbox
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FACTORY_WEBHOOK_SECRET: ${{ secrets.FACTORY_WEBHOOK_SECRET }}
           JOB_ID: ${{ inputs.job_id }}
           DRAFT_ID: ${{ inputs.draft_id }}
@@ -84,7 +94,12 @@ jobs:
           BRANCH_NAME: ${{ inputs.branch_name }}
           PR_NUMBER: ${{ inputs.pr_number }}
           COMMENT_ID: ${{ inputs.comment_id }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+          RUNNER_SHA256: ${{ inputs.runner_sha256 }}
           CALLBACK_URL: ${{ inputs.callback_url }}
         run: |
           curl -fsSL https://factory.jeffhogg.com/runner/factory-runner.mjs -o /tmp/factory-runner.mjs
+          if [ -n "$RUNNER_SHA256" ]; then
+            echo "${RUNNER_SHA256}  /tmp/factory-runner.mjs" | sha256sum -c -
+          fi
           node /tmp/factory-runner.mjs

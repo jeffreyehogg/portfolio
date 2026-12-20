@@ -163,6 +163,7 @@ async function ghApi(apiPath, init = {}) {
 }
 
 let activeModel = PRIMARY_MODEL;
+let latestChecks = [];
 
 function parseRetryDelayMs(res, bodyText, attempt) {
   const retryAfter = Number(res.headers.get("retry-after"));
@@ -444,6 +445,7 @@ async function main() {
     const results = [];
     for (const call of calls) {
       const args = call.arguments ?? {};
+      console.log(`[step ${turn + 1}/${maxSteps}] ${call.name}(${truncate(JSON.stringify(args), 140)})`);
       let output;
       try {
         if (call.name === "list_files") {
@@ -518,6 +520,8 @@ async function main() {
               durationMs: r.durationMs,
               outputTail: r.outputTail,
             });
+            latestChecks = lastChecks;
+            console.log(`Check [${name}] ${r.passed ? "PASSED" : "FAILED"} (${(r.durationMs / 1000).toFixed(1)}s)`);
             if (!r.passed) {
               lastAllPassed = false;
               break;
@@ -543,6 +547,7 @@ async function main() {
         }
       } catch (err) {
         output = { error: err instanceof Error ? err.message : String(err) };
+        console.warn(`[step ${turn + 1}/${maxSteps}] ${call.name} error: ${truncate(output.error, 200)}`);
       }
 
       results.push({
@@ -624,12 +629,27 @@ async function main() {
 main().catch(async (err) => {
   const message = err instanceof Error ? err.message : String(err);
   console.error("Sandbox runner failed:", message);
+  let filesChanged = [];
+  try {
+    filesChanged = execSync("git status --porcelain", { encoding: "utf8" })
+      .split("\n")
+      .filter(Boolean)
+      .map((l) => l.slice(3).trim());
+  } catch {}
   await sendCallback({
     jobId: JOB_ID,
     draftId: DRAFT_ID,
     repo: REPO,
     mode: MODE,
     status: "failed",
+    checks: latestChecks.map(({ name, command, passed, durationMs, outputTail }) => ({
+      name,
+      command,
+      passed,
+      durationMs,
+      ...(passed ? {} : { outputTail: truncate(outputTail ?? "", 1800) }),
+    })),
+    filesChanged,
     error: truncate(message, 1500),
   }).catch(() => {});
   process.exit(1);

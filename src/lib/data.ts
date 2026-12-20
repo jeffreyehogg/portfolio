@@ -658,8 +658,8 @@ export const broadcastData: BroadcastProfile = {
 			role: 'Camera Operator',
 		},
 		{
-			event: '2012–2020 San Francisco Giants Season',
-			detail: 'San Francisco Giants 2012 & 2014 World Series Championship runs',
+			event: '2012 & 2014 World Series',
+			detail: 'San Francisco Giants championship runs (2012–2020 seasons)',
 			role: 'Broadcast Production',
 		},
 	],

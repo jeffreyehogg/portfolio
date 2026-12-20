@@ -1,0 +1,88 @@
+# Copy this file to `.github/workflows/factory-sandbox.yml` in any repo
+# and set `sandbox.provider: github_actions` in `.github/FACTORY.md`.
+#
+# Required repository secrets:
+#   - GEMINI_API_KEY          (Google AI Studio API key)
+#   - FACTORY_WEBHOOK_SECRET  (matches FACTORY_WEBHOOK_SECRET or GITHUB_WEBHOOK_SECRET on triage.jeffhogg.com)
+
+name: Factory Sandbox
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Sandbox job ID"
+        required: true
+        type: string
+      draft_id:
+        description: "gh-triage-agent draft ID"
+        required: true
+        type: string
+      issue_number:
+        description: "GitHub issue number"
+        required: true
+        type: string
+      mode:
+        description: "build or followup"
+        required: true
+        default: "build"
+        type: string
+      branch_name:
+        description: "Existing PR branch (for followup mode)"
+        required: false
+        default: ""
+        type: string
+      pr_number:
+        description: "Existing PR number (for followup mode)"
+        required: false
+        default: ""
+        type: string
+      comment_id:
+        description: "Triggering PR comment ID (for followup mode)"
+        required: false
+        default: ""
+        type: string
+      callback_url:
+        description: "Signed callback URL"
+        required: true
+        default: "https://triage.jeffhogg.com/webhooks/factory"
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout default branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Run Level 3 Factory Sandbox
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FACTORY_WEBHOOK_SECRET: ${{ secrets.FACTORY_WEBHOOK_SECRET }}
+          JOB_ID: ${{ inputs.job_id }}
+          DRAFT_ID: ${{ inputs.draft_id }}
+          ISSUE_NUMBER: ${{ inputs.issue_number }}
+          MODE: ${{ inputs.mode }}
+          BRANCH_NAME: ${{ inputs.branch_name }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          COMMENT_ID: ${{ inputs.comment_id }}
+          CALLBACK_URL: ${{ inputs.callback_url }}
+        run: node scripts/factory-runner.mjs

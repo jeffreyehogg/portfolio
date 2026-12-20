@@ -19,6 +19,11 @@
 	"vars": {
 		"PUBLIC_TURNSTILE_SITEKEY": "0x4AAAAAAGqJzmRrkaYY-Dyw"
 	},
+	"previews": {
+		"vars": {
+			"PUBLIC_TURNSTILE_SITEKEY": "1x00000000000000000000AA"
+		}
+	},
 	"routes": [
 		{ "pattern": "jeffhogg.com", "custom_domain": true },
 		{ "pattern": "www.jeffhogg.com", "custom_domain": true }

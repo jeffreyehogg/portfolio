@@ -5,7 +5,7 @@ autonomy:
   draft_fix_on_label: tier0
   pr_review_followup: tier0
   dependabot_patch: tier1
-  ready_pr_merge: tier2
+  ready_pr_merge: tier1
 sandbox:
   provider: github_actions
   workflow: factory-sandbox.yml
@@ -20,6 +20,10 @@ limits:
   max_ci_heals: 2
   max_steps: 20
   max_review_followups: 5
+  max_daily_runs: 10
+smoke:
+  - "/"
+  - "/contact"
 protected_paths:
   - ".github/workflows/**"
   - "wrangler.*"

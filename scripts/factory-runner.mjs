@@ -31,7 +31,7 @@ const COMMENT_ID = env.COMMENT_ID ? Number(env.COMMENT_ID) : null;
 const CALLBACK_URL = (env.CALLBACK_URL ?? "https://factory.jeffhogg.com/webhooks/factory").trim();
 const CALLBACK_SECRET = (env.FACTORY_WEBHOOK_SECRET || env.GITHUB_WEBHOOK_SECRET || "").trim();
 const PRIMARY_MODEL = (env.GEMINI_FIX_MODEL || "gemini-4-hydrogen").trim();
-const FALLBACK_MODEL = (env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite").trim();
+const FALLBACK_MODEL = (env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash").trim();
 
 const BLOCKED_PATTERNS = [
   /^\.github\/workflows\//i,
@@ -392,8 +392,8 @@ async function main() {
 
   const checkCommands = [
     ["typecheck", factoryConfig.commands.typecheck],
-    ["test", factoryConfig.commands.test],
     ["build", factoryConfig.commands.build],
+    ["test", factoryConfig.commands.test],
   ].filter(([, cmd]) => Boolean(cmd));
 
   let dirtySinceLastCheck = true;

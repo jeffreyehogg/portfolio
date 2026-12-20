@@ -186,8 +186,8 @@ async function handleContactPost(request: Request, env: WorkerEnv): Promise<Resp
 		)
 	}
 
-	const resendApiKey = env.RESEND_API_KEY
-	const resendEmailTo = env.RESEND_EMAIL_TO
+	const resendApiKey = env.RESEND_API_KEY?.trim()
+	const resendEmailTo = env.RESEND_EMAIL_TO?.trim()
 
 	if (!resendApiKey || !resendEmailTo) {
 		return jsonResponse({ status: 'error', message: 'Email service is not configured.' }, 500)
@@ -232,6 +232,21 @@ async function handleContactPost(request: Request, env: WorkerEnv): Promise<Resp
 			)
 		}
 
+		const resendBody = (await resendRes.json().catch(() => null)) as { id?: unknown } | null
+		if (!resendBody || typeof resendBody.id !== 'string' || resendBody.id.length === 0) {
+			console.error(
+				JSON.stringify({
+					event: 'resend_invalid_response',
+					status: resendRes.status,
+				})
+			)
+			return jsonResponse(
+				{ status: 'error', message: 'Something went wrong. Please try again.' },
+				502
+			)
+		}
+
+		console.log(JSON.stringify({ event: 'resend_email_sent', id: resendBody.id }))
 		return jsonResponse({ status: 'success', message: 'Message sent successfully!' }, 200)
 	} catch (error) {
 		console.error(JSON.stringify({ event: 'resend_fetch_error', error: String(error) }))

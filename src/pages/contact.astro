@@ -187,11 +187,14 @@ const inputClasses =
 
 							<!-- Turnstile Widget + Submit -->
 							<div class='col-span-1 sm:col-span-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-line'>
-								<div
-									id='contact-turnstile'
-									data-sitekey={turnstileSiteKey}
-									class='min-h-[65px]'
-								/>
+								<div>
+									<div
+										id='contact-turnstile'
+										data-sitekey={turnstileSiteKey}
+										class='min-h-[65px]'
+									/>
+									<p data-field-error='cf-turnstile-response' role='alert' class='hidden text-xs text-red-600 dark:text-red-400 mt-1.5' />
+								</div>
 								<button
 									id='contact-submit-btn'
 									type='submit'

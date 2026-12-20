@@ -160,3 +160,21 @@ test('POST /api/contact returns 500 when Resend API returns error status', async
 		globalThis.fetch = origFetch
 	}
 })
+
+test('POST /api/contact returns 502 when Resend API returns 200 without an email id', async () => {
+	const origFetch = globalThis.fetch
+	globalThis.fetch = async (url) => {
+		if (String(url).includes('turnstile')) {
+			return Response.json({ success: true, action: 'contact', hostname: 'jeffhogg.com' })
+		}
+		return Response.json({ ok: true }, { status: 200 })
+	}
+	try {
+		const res = await worker.fetch(makeFormRequest(validFields), makeEnv())
+		assert.equal(res.status, 502)
+		const json = await res.json()
+		assert.equal(json.status, 'error')
+	} finally {
+		globalThis.fetch = origFetch
+	}
+})
